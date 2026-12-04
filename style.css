@@ -329,7 +329,8 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--brand);box-
 
 /* Try-it section */
 .try{position:relative;overflow:hidden;background:radial-gradient(800px 400px at 15% 0%,color-mix(in srgb,var(--brand-2) 30%,transparent),transparent 70%),linear-gradient(160deg,#0b1726,#0f2236 60%,var(--brand-ink));color:#cfdbe7}
-.try h2,.try h3{color:#fff}
+.try h1,.try h2,.try h3{color:#fff}
+.try h1{font-size:clamp(2rem,4vw,3rem)}
 .try .eyebrow{color:var(--brand-2)}
 .try .lede{color:#aebdcc}
 .try-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
