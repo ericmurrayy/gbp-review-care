@@ -1,11 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ericmurrayy.github.io/gbp-review-care/</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://ericmurrayy.github.io/gbp-review-care/product.html</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://ericmurrayy.github.io/gbp-review-care/faq.html</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://ericmurrayy.github.io/gbp-review-care/about.html</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://ericmurrayy.github.io/gbp-review-care/contact.html</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://ericmurrayy.github.io/gbp-review-care/terms.html</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://ericmurrayy.github.io/gbp-review-care/privacy.html</loc><lastmod>2026-12-04</lastmod></url>
-  <url><loc>https://ericmurrayy.github.io/gbp-review-care/refund.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://ericmurrayy.github.io/gbp-review-care/</loc><lastmod>2026-12-04</lastmod><priority>1.0</priority></url>
+  <url><loc>https://ericmurrayy.github.io/gbp-review-care/product.html</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ericmurrayy.github.io/gbp-review-care/try.html</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ericmurrayy.github.io/gbp-review-care/review-checker.html</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ericmurrayy.github.io/gbp-review-care/faq.html</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ericmurrayy.github.io/gbp-review-care/about.html</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ericmurrayy.github.io/gbp-review-care/contact.html</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ericmurrayy.github.io/gbp-review-care/guides.html</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ericmurrayy.github.io/gbp-review-care/guide-reply-to-negative-google-reviews.html</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ericmurrayy.github.io/gbp-review-care/guide-google-review-reply-examples.html</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ericmurrayy.github.io/gbp-review-care/guide-google-business-profile-checklist.html</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ericmurrayy.github.io/gbp-review-care/for-plumbers.html</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ericmurrayy.github.io/gbp-review-care/for-hvac.html</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ericmurrayy.github.io/gbp-review-care/for-electricians.html</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ericmurrayy.github.io/gbp-review-care/for-roofers.html</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ericmurrayy.github.io/gbp-review-care/for-garage-door.html</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://ericmurrayy.github.io/gbp-review-care/terms.html</loc><lastmod>2026-12-04</lastmod><priority>0.3</priority></url>
+  <url><loc>https://ericmurrayy.github.io/gbp-review-care/privacy.html</loc><lastmod>2026-12-04</lastmod><priority>0.3</priority></url>
+  <url><loc>https://ericmurrayy.github.io/gbp-review-care/refund.html</loc><lastmod>2026-12-04</lastmod><priority>0.3</priority></url>
 </urlset>
