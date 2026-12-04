@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ericmurrayy.github.io/gbp-review-care/sitemap.xml
