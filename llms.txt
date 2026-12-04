@@ -1,0 +1,36 @@
+# GBP Review Care
+
+> A done-for-you Google review reply and Google Business Profile upkeep service for local service businesses (plumbing, HVAC, electrical, roofing, garage door and more). Routine Google reviews get a reply in the owner's approved tone within two business days; negative or sensitive reviews get a draft that waits for owner approval. Weekly profile upkeep (hours, holiday hours, services, description) and a monthly report. $249/month or $2,490/year, cancel anytime. Operated by Trade Teardown (Eric Murray), 331 Boston Rd, Chelmsford, MA 01824, USA.
+
+Key facts:
+- Works through revocable Google Business Profile Manager access; owner stays primary owner; no passwords.
+- Review practices: no fake or paid reviews, no incentives, no review gating, no removal promises, no ranking guarantees.
+- No payment until the owner approves the setup plan; full refund if access cannot be provided.
+
+## Main pages
+- [Home](https://ericmurrayy.github.io/gbp-review-care/)
+- [How it works and pricing](https://ericmurrayy.github.io/gbp-review-care/product.html)
+- [Free review reply generator](https://ericmurrayy.github.io/gbp-review-care/try.html)
+- [Free review reply score checker](https://ericmurrayy.github.io/gbp-review-care/review-checker.html)
+- [FAQ](https://ericmurrayy.github.io/gbp-review-care/faq.html)
+- [Get started](https://ericmurrayy.github.io/gbp-review-care/contact.html)
+
+## Industries
+- [Google review replies for plumbing companies](https://ericmurrayy.github.io/gbp-review-care/for-plumbers.html)
+- [Google review replies for HVAC companies](https://ericmurrayy.github.io/gbp-review-care/for-hvac.html)
+- [Google review replies for electricians](https://ericmurrayy.github.io/gbp-review-care/for-electricians.html)
+- [Google review replies for roofing companies](https://ericmurrayy.github.io/gbp-review-care/for-roofers.html)
+- [Google review replies for garage door companies](https://ericmurrayy.github.io/gbp-review-care/for-garage-door.html)
+
+## Guides
+- [How to reply to negative Google reviews (with examples)](https://ericmurrayy.github.io/gbp-review-care/guide-reply-to-negative-google-reviews.html): A calm, five-step method for responding to bad reviews without making things worse.
+- [Google review reply examples for local service businesses](https://ericmurrayy.github.io/gbp-review-care/guide-google-review-reply-examples.html): Copy-ready replies for 5-star, 4-star, mixed and negative reviews, and how to personalize them.
+- [Weekly Google Business Profile checklist for trades](https://ericmurrayy.github.io/gbp-review-care/guide-google-business-profile-checklist.html): The 10-minute weekly routine that keeps your hours, services and reviews in shape.
+
+## Policies
+- [Terms](https://ericmurrayy.github.io/gbp-review-care/terms.html)
+- [Privacy](https://ericmurrayy.github.io/gbp-review-care/privacy.html)
+- [Refunds](https://ericmurrayy.github.io/gbp-review-care/refund.html)
+
+## Related
+- [Trade Reception AI Website Receptionist](https://ericmurrayy.github.io/ai-website-receptionist/): AI chat that answers website visitors and captures callbacks, $299/month
