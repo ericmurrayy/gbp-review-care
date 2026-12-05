@@ -258,7 +258,7 @@
       var g = score >= 90 ? 'A' : score >= 75 ? 'B' : score >= 60 ? 'C' : score >= 40 ? 'D' : 'F';
       var col = { A: '#16a34a', B: '#65a30d', C: '#d97706', D: '#ea580c', F: '#dc2626' }[g];
       var ge = $('r-grade'); ge.textContent = g; ge.style.background = col;
-      tween($('r-score'), score, function (n) { return Math.round(n) + '/100'; });
+      $('r-score').textContent = score + '/100';
       $('r-rate').textContent = Math.round(rr * 100) + '%';
       $('r-bar').style.width = Math.round(rr * 100) + '%';
       var tips = [];
