@@ -49,7 +49,7 @@
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-<div class="field"><label for="contact-plan">I&rsquo;m interested in</label><select id="contact-plan" name="plan"><option>GBP Review Care — monthly ($249/mo)</option><option>GBP Review Care — annual prepay ($2,490/yr)</option><option>Just a question</option></select></div>
+<div class="field"><label for="contact-plan">I&rsquo;m interested in</label><select id="contact-plan" name="plan"><option value="" selected>Choose a plan (optional)</option><option value="monthly">GBP Review Care — monthly ($249/mo)</option><option value="annual">GBP Review Care — annual prepay ($2,490/yr)</option><option value="question">Just a question</option></select></div>
 <div class="row2">
 <div class="field"><label for="contact-name">Your name</label><input id="contact-name" name="name" autocomplete="name" maxlength="100" required></div>
 <div class="field"><label for="contact-email">Business email</label><input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
@@ -68,7 +68,7 @@
 </fieldset></form>
 </div>
 </div></section>
-<script>(function(){var q=new URLSearchParams(location.search).get("plan");if(!q)return;var s=document.getElementById("contact-plan");for(var i=0;i<s.options.length;i++){if(s.options[i].text.toLowerCase().indexOf(q.toLowerCase())>-1){s.selectedIndex=i;break;}}})();</script>
+<script>(function(){var p=new URLSearchParams(location.search).getAll("plan");if(p.length!==1||(p[0]!=="monthly"&&p[0]!=="annual"))return;var s=document.getElementById("contact-plan");s.value=p[0];})();</script>
 </main>
 <footer class="site-footer"><div class="shell">
 <div class="foot-grid">
