@@ -495,3 +495,11 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 #manager-access{scroll-margin-top:8rem}
 @media(max-width:360px){.split:has(> .mock-wrap > .report){grid-template-columns:minmax(0,1fr)}.report-head{flex-wrap:wrap;gap:4px 10px}.report .kpis{grid-template-columns:minmax(0,1fr)}.report .kpi{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-block:6px}}
 @media(max-width:360px){#industries .ind-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Keep Home checker controls and results inside the narrow panel at reader spacing. */
+@media(max-width:420px){
+  #checker #check{grid-template-columns:minmax(0,1fr)}
+  #checker .tool-out > :first-child{flex-wrap:wrap;row-gap:0}
+  #checker .range-top{column-gap:.5rem}
+  #checker input[type=range]{display:block;margin-inline:0}
+}
