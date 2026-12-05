@@ -21,11 +21,17 @@ Key facts:
 - [Google review replies for electricians](https://ericmurrayy.github.io/gbp-review-care/for-electricians.html)
 - [Google review replies for roofing companies](https://ericmurrayy.github.io/gbp-review-care/for-roofers.html)
 - [Google review replies for garage door companies](https://ericmurrayy.github.io/gbp-review-care/for-garage-door.html)
+- [Google review replies for landscaping companies](https://ericmurrayy.github.io/gbp-review-care/for-landscapers.html)
+- [Google review replies for painting contractors](https://ericmurrayy.github.io/gbp-review-care/for-painters.html)
+- [Google review replies for pest control companies](https://ericmurrayy.github.io/gbp-review-care/for-pest-control.html)
+- [Google review replies for house cleaning companies](https://ericmurrayy.github.io/gbp-review-care/for-house-cleaning.html)
 
 ## Guides
 - [How to reply to negative Google reviews (with examples)](https://ericmurrayy.github.io/gbp-review-care/guide-reply-to-negative-google-reviews.html): A calm, five-step method for responding to bad reviews without making things worse.
 - [Google review reply examples for local service businesses](https://ericmurrayy.github.io/gbp-review-care/guide-google-review-reply-examples.html): Copy-ready replies for 5-star, 4-star, mixed and negative reviews, and how to personalize them.
 - [Weekly Google Business Profile checklist for trades](https://ericmurrayy.github.io/gbp-review-care/guide-google-business-profile-checklist.html): The 10-minute weekly routine that keeps your hours, services and reviews in shape.
+- [How to get more Google reviews without breaking Google’s rules](https://ericmurrayy.github.io/gbp-review-care/guide-get-more-google-reviews.html): Simple, policy-safe ways for local service businesses to ask happy customers for reviews.
+- [Fake or unfair Google reviews: what you can actually do](https://ericmurrayy.github.io/gbp-review-care/guide-report-fake-google-reviews.html): How to report reviews that break Google’s policies, and how to reply to the ones that stay.
 
 ## Policies
 - [Terms](https://ericmurrayy.github.io/gbp-review-care/terms.html)
