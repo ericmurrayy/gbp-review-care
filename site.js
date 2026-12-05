@@ -224,7 +224,7 @@
       $('g-out').innerHTML = '<b>' + (stars <= 3 ? 'Draft response' : 'Suggested response') + '</b>' + esc(r);
       $('g-flag').innerHTML = stars <= 3
         ? '<span class="badge wait">With GBP Review Care, this draft waits for your approval</span>'
-        : '<span class="badge ok">Routine reply: in your approved tone</span>';
+        : '<span class="badge wait">Check for sensitive details and obtain approval when needed</span>';
     }
     function capital(b) { return b === 'our team' ? '' : '— ' + b; }
     ['g-name', 'g-biz', 'g-text'].forEach(function (id) { $(id).addEventListener('input', build); });
