@@ -50,7 +50,7 @@
 <div class="gen" id="gen">
 <div class="row2"><div><label for="g-name">Reviewer&rsquo;s public first name (optional)</label><input id="g-name" maxlength="40" placeholder="e.g. Maria"></div><div><label for="g-biz">Your business</label><input id="g-biz" maxlength="60" placeholder="e.g. Example Plumbing"></div></div>
 <label style="margin-top:12px">Star rating</label><div class="star-pick" id="g-stars" role="group" aria-label="Star rating"></div>
-<label for="g-text">Review text (optional, for your reference)</label><textarea id="g-text" rows="3" maxlength="600" placeholder="Paste the review here&hellip;"></textarea>
+<label for="g-text">Review text (optional, for your reference)</label><p id="g-text-guidance">Leave out private names, addresses, and contact details. You can skip this optional field.</p><textarea id="g-text" aria-describedby="g-text-guidance" rows="3" maxlength="600" placeholder="Paste the review here&hellip;"></textarea>
 <label style="margin-top:12px">Tone</label><div class="seg" id="g-tone" role="group" aria-label="Tone"><button type="button" class="on" data-t="warm">Warm</button><button type="button" data-t="pro">Professional</button><button type="button" data-t="short">Short</button></div>
 <div class="gen-out" id="g-out" aria-live="polite"></div>
 <div class="gen-foot"><span id="g-flag"></span><span style="display:flex;gap:8px"><button type="button" class="btn ghost sm" id="g-sample">Load a sample</button><button type="button" class="btn sm" id="g-copy">Copy reply</button></span></div>
