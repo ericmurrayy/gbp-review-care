@@ -28,9 +28,9 @@ Key facts:
 
 ## Guides
 - [How to reply to negative Google reviews (with examples)](https://ericmurrayy.github.io/gbp-review-care/guide-reply-to-negative-google-reviews.html): A calm, five-step method for responding to bad reviews without making things worse.
-- [Google review reply examples for local service businesses](https://ericmurrayy.github.io/gbp-review-care/guide-google-review-reply-examples.html): Copy-ready replies for 5-star, 4-star, mixed and negative reviews, and how to personalize them.
+- [Google review reply examples for local service businesses](https://ericmurrayy.github.io/gbp-review-care/guide-google-review-reply-examples.html): Starting-point replies for 5-star, 4-star, mixed and negative reviews, and how to check and personalize them.
 - [Weekly Google Business Profile checklist for trades](https://ericmurrayy.github.io/gbp-review-care/guide-google-business-profile-checklist.html): The 10-minute weekly routine that keeps your hours, services and reviews in shape.
-- [How to get more Google reviews without breaking Google’s rules](https://ericmurrayy.github.io/gbp-review-care/guide-get-more-google-reviews.html): Simple, policy-safe ways for local service businesses to ask happy customers for reviews.
+- [How to get more Google reviews without breaking Google’s rules](https://ericmurrayy.github.io/gbp-review-care/guide-get-more-google-reviews.html): How to invite customers to share honest feedback without incentives or rating pressure.
 - [Fake or unfair Google reviews: what you can actually do](https://ericmurrayy.github.io/gbp-review-care/guide-report-fake-google-reviews.html): How to report reviews that break Google’s policies, and how to reply to the ones that stay.
 
 ## Policies
