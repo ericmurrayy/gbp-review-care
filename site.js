@@ -228,9 +228,33 @@
     }
     function capital(b) { return b === 'our team' ? '' : '— ' + b; }
     ['g-name', 'g-biz', 'g-text'].forEach(function (id) { $(id).addEventListener('input', build); });
-    $('g-copy').addEventListener('click', function () {
-      var t = $('g-out').innerText.replace(/^(Draft|Suggested) response\s*/, '');
-      if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { $('g-copy').textContent = 'Copied'; setTimeout(function () { $('g-copy').textContent = 'Copy reply'; }, 1600); });
+    var copyButton = $('g-copy'), replyOutput = $('g-out');
+    var copyStatus = document.createElement('div'), copyTimer;
+    copyStatus.setAttribute('role', 'status');
+    replyOutput.after(copyStatus);
+    copyButton.addEventListener('click', function () {
+      var t = replyOutput.innerText.replace(/^(Draft|Suggested) response\s*/, '');
+      clearTimeout(copyTimer);
+      copyButton.textContent = 'Copy reply';
+      copyStatus.textContent = '';
+      function manualCopy() {
+        if (replyOutput.innerText.replace(/^(Draft|Suggested) response\s*/, '') === t) {
+          var selection = window.getSelection(), range = document.createRange();
+          if (selection) {
+            range.selectNodeContents(replyOutput);
+            range.setStartAfter(replyOutput.firstElementChild);
+            selection.removeAllRanges();
+            selection.addRange(range);
+          }
+        }
+        copyStatus.textContent = 'Automatic copy unavailable. Copy the reply text manually.';
+      }
+      if (!navigator.clipboard || !navigator.clipboard.writeText) { manualCopy(); return; }
+      navigator.clipboard.writeText(t).then(function () {
+        copyButton.textContent = 'Copied';
+        copyStatus.textContent = 'Reply copied.';
+        copyTimer = setTimeout(function () { copyButton.textContent = 'Copy reply'; copyStatus.textContent = ''; }, 1600);
+      }, manualCopy);
     });
     $('g-sample').addEventListener('click', function () {
       var samples = [
