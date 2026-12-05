@@ -1,6 +1,6 @@
 # GBP Review Care
 
-> A done-for-you Google review reply and Google Business Profile upkeep service for local service businesses (plumbing, HVAC, electrical, roofing, garage door and more). A reply schedule for new service is not currently confirmed. Routine replies use the tone you approved; sensitive or negative reviews get a careful draft that waits for your sign-off. Weekly profile upkeep (hours, holiday hours, services, description) and a monthly report. $249/month or $2,490/year. Monthly service can be cancelled anytime; annual cancellation requires 30-day written notice, with a pro-rata refund for unused full calendar months. Existing agreed refund rights remain unchanged. Operated by Trade Teardown (Eric Murray), 331 Boston Rd, Chelmsford, MA 01824, USA.
+> A done-for-you Google review reply and Google Business Profile upkeep service for local service businesses (plumbing, HVAC, electrical, roofing, garage door and more). A reply schedule for new service is not currently confirmed. You choose which routine replies we may post in the tone you approve. Manager access alone is not posting permission; you approve the exact draft before we post a sensitive or negative reply. Weekly profile upkeep (hours, holiday hours, services, description) and a monthly report. $249/month or $2,490/year. Monthly service can be cancelled anytime; annual cancellation requires 30-day written notice, with a pro-rata refund for unused full calendar months. Existing agreed refund rights remain unchanged. Operated by Trade Teardown (Eric Murray), 331 Boston Rd, Chelmsford, MA 01824, USA.
 
 Key facts:
 - Works through revocable Google Business Profile Manager access; owner stays primary owner; no passwords.
@@ -12,7 +12,7 @@ Key facts:
 ## Main pages
 - [Home](https://ericmurrayy.github.io/gbp-review-care/)
 - [How it works and pricing](https://ericmurrayy.github.io/gbp-review-care/product.html)
-- [Free review reply generator](https://ericmurrayy.github.io/gbp-review-care/try.html)
+- [Free review reply draft preview](https://ericmurrayy.github.io/gbp-review-care/try.html): makes a neutral starting draft from rating and tone. Optional review text is not analyzed, and the preview does not post to Google.
 - [Free review reply score checker](https://ericmurrayy.github.io/gbp-review-care/review-checker.html)
 - [FAQ](https://ericmurrayy.github.io/gbp-review-care/faq.html)
 - [Get started](https://ericmurrayy.github.io/gbp-review-care/contact.html)
