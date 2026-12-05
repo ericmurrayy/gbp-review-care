@@ -181,9 +181,20 @@
         b.addEventListener('click', function () { stars = n; paint(); build(); }); sp.appendChild(b);
       })(s);
     }
-    function paint() { Array.prototype.forEach.call(sp.children, function (b, i) { b.classList.toggle('on', i < stars); b.setAttribute('aria-pressed', i < stars); }); }
-    document.querySelectorAll('#g-tone button').forEach(function (b) {
-      b.addEventListener('click', function () { tone = b.dataset.t; document.querySelectorAll('#g-tone button').forEach(function (x) { x.classList.toggle('on', x === b); }); build(); });
+    var toneButtons = document.querySelectorAll('#g-tone button');
+    function paint() {
+      Array.prototype.forEach.call(sp.children, function (b, i) {
+        b.classList.toggle('on', i < stars);
+        b.setAttribute('aria-pressed', i + 1 === stars);
+      });
+      toneButtons.forEach(function (b) {
+        var selected = b.dataset.t === tone;
+        b.classList.toggle('on', selected);
+        b.setAttribute('aria-pressed', selected);
+      });
+    }
+    toneButtons.forEach(function (b) {
+      b.addEventListener('click', function () { tone = b.dataset.t; paint(); build(); });
     });
     function build() {
       var name = ($('g-name').value.trim().split(/\s+/)[0] || '').slice(0, 30);
