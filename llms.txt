@@ -5,7 +5,7 @@
 Key facts:
 - Works through revocable Google Business Profile Manager access; owner stays primary owner; no passwords.
 - Review practices: no fake or paid reviews, no incentives, no review gating, no removal promises, no ranking guarantees.
-- No payment until the owner approves the setup plan; full refund if access cannot be provided.
+- No payment until the owner approves the setup plan; if work cannot start, see the refund policy.
 
 - [Pricing and comparison](https://ericmurrayy.github.io/gbp-review-care/pricing.html): plans, what is included, and how this service compares with other options
 
@@ -41,4 +41,4 @@ Key facts:
 - [Refunds](https://ericmurrayy.github.io/gbp-review-care/refund.html)
 
 ## Related
-- [Trade Reception AI Website Receptionist](https://ericmurrayy.github.io/ai-website-receptionist/): AI chat that answers website visitors and captures callbacks, $299/month
+- [Trade Reception AI Website Receptionist](https://ericmurrayy.github.io/ai-website-receptionist/): Proposed website chat setup with owner-approved answers and callback planning, $299/month or $2,990/year
