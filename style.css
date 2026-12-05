@@ -493,3 +493,4 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 @media (prefers-reduced-motion:no-preference){.hero .copy>*{animation-name:riseT}}
 @media (max-width:760px){.hero .blob.b1{width:260px;height:260px;right:-120px;top:-120px}.hero .blob.b2{display:none}}
 #manager-access{scroll-margin-top:8rem}
+@media(max-width:360px){.split:has(> .mock-wrap > .report){grid-template-columns:minmax(0,1fr)}.report-head{flex-wrap:wrap;gap:4px 10px}.report .kpis{grid-template-columns:minmax(0,1fr)}.report .kpi{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-block:6px}}
