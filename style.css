@@ -492,3 +492,4 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 @keyframes riseT{from{transform:translateY(14px)}to{transform:none}}
 @media (prefers-reduced-motion:no-preference){.hero .copy>*{animation-name:riseT}}
 @media (max-width:760px){.hero .blob.b1{width:260px;height:260px;right:-120px;top:-120px}.hero .blob.b2{display:none}}
+#manager-access{scroll-margin-top:8rem}
