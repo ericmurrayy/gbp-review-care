@@ -185,49 +185,26 @@
     document.querySelectorAll('#g-tone button').forEach(function (b) {
       b.addEventListener('click', function () { tone = b.dataset.t; document.querySelectorAll('#g-tone button').forEach(function (x) { x.classList.toggle('on', x === b); }); build(); });
     });
-    var TOPICS = [
-      ['late', /(late|wait|waited|delay|didn.?t show|no.?show|never showed)/, { pos: 'showing up right on time', neg: 'the delay', fix: 'We should have kept you updated on timing, and we have reviewed how we communicate arrival times.' }],
-      ['price', /(price|cost|expensive|charge|bill|invoice|overcharg|quote)/, { pos: 'the fair, upfront pricing', neg: 'the cost', fix: 'We always want pricing to be clear before work starts, and we would be glad to walk you through the invoice line by line.' }],
-      ['rude', /(rude|attitude|unprofessional|disrespect)/, { pos: 'the friendly service', neg: 'how you were treated', fix: 'That is not the standard we hold our team to, and we are addressing it directly.' }],
-      ['quality', /(broke|again|still|didn.?t fix|not fixed|came back|poor work|sloppy)/, { pos: 'the quality of the work', neg: 'the repair not holding up', fix: 'We stand behind our work and want to come back and make it right.' }],
-      ['clean', /(clean|tidy|mess)/, { pos: 'leaving everything clean', neg: 'the mess left behind', fix: 'Our team is expected to leave every home as clean as they found it.' }],
-      ['fast', /(fast|quick|same.?day|right away|promptly)/, { pos: 'how quickly we got there', neg: 'the response time', fix: 'We are working to respond faster.' }],
-      ['friendly', /(friendly|nice|kind|polite|helpful|explained|professional)/, { pos: 'the friendly, helpful service', neg: '', fix: '' }],
-      ['communication', /(call back|callback|respond|communicat|answer|ignored)/, { pos: 'staying in touch', neg: 'the lack of communication', fix: 'Every customer deserves a prompt reply, and we have tightened up how we follow up.' }]
-    ];
     function build() {
-      var name = ($('g-name').value.trim().split(/\s+/)[0] || 'there').slice(0, 30);
+      var name = ($('g-name').value.trim().split(/\s+/)[0] || '').slice(0, 30);
       var biz = ($('g-biz').value.trim() || 'our team').slice(0, 60);
-      var text = $('g-text').value.toLowerCase();
-      var found = TOPICS.filter(function (t) { return t[1].test(text); }).map(function (t) { return t[2]; });
+      var hi = name ? 'Hi ' + name + ', ' : '';
       var r;
-      var hi = name === 'there' ? 'Hi there' : 'Hi ' + name;
-      if (stars >= 4) {
-        var praise = found.length ? found.slice(0, 2).map(function (f) { return f.pos; }).join(' and ') : '';
-        var team = biz === 'our team' ? 'our whole team' : 'the whole team at ' + biz;
-        var opts = {
-          warm: [hi + ', thank you so much for taking the time to share this! ' + (praise ? 'We really appreciate you mentioning ' + praise + '. ' : 'Your kind words made our day. ') + 'It means a lot to ' + team + ', and we are always here if you need anything else.'],
-          pro: ['Thank you for your review' + (name === 'there' ? '' : ', ' + name) + '. ' + (praise ? 'We are glad to hear about ' + praise + '. ' : 'We are glad the visit went well. ') + 'We appreciate your business and look forward to helping you again. ' + capital(biz)],
-          short: ['Thanks' + (name === 'there' ? '' : ', ' + name) + '! ' + (praise ? 'Glad to hear about ' + praise + '. ' : 'We appreciate it. ') + 'See you next time. ' + capital(biz)]
-        };
-        r = opts[tone][0];
-      } else if (stars === 3) {
-        var mix = found.filter(function (f) { return f.neg; });
-        r = hi + ', thank you for the honest feedback. ' + (mix.length ? 'We are sorry ' + mix[0].neg + ' fell short. ' + mix[0].fix + ' ' : 'We are glad parts of the visit went well, and we want the whole experience to earn five stars. ') + (tone === 'short' ? 'Please reach out so we can make it right. ' : 'If you are open to it, please call us so we can hear more and make it right. ') + capital(biz);
+      if (stars <= 3) {
+        r = hi + (tone === 'short' ? 'thank you for the feedback. We appreciate you letting us know.'
+          : tone === 'pro' ? 'thank you for sharing your feedback. We appreciate hearing about your experience.'
+            : 'thank you for taking the time to tell us about your experience. We appreciate hearing from you.');
       } else {
-        var neg = found.filter(function (f) { return f.neg; });
-        var what = neg.length ? neg.slice(0, 2).map(function (f) { return f.neg; }).join(' and ') : 'your experience';
-        var fixes = neg.slice(0, 2).map(function (f) { return f.fix; }).join(' ');
-        if (tone === 'short') r = hi + ', we are sorry about ' + what + '. This is not the experience we want for anyone. Please call us so we can make it right. ' + capital(biz);
-        else r = hi + ', thank you for letting us know, and we are sorry about ' + what + '. ' + (fixes ? fixes + ' ' : 'This is not the experience we want any customer to have. ') + 'We would like the chance to make this right, so please call us directly at your convenience and ask for the owner. ' + capital(biz);
+        r = hi + (tone === 'short' ? 'thanks for taking the time to leave a review.'
+          : tone === 'pro' ? 'thank you for sharing your feedback. We appreciate your taking the time to write.'
+            : 'thank you for taking the time to share your experience with us. We appreciate hearing from you.');
       }
-      $('g-out').innerHTML = '<b>' + (stars <= 3 ? 'Draft response' : 'Suggested response') + '</b>' + esc(r);
-      $('g-flag').innerHTML = stars <= 3
-        ? '<span class="badge wait">With GBP Review Care, this draft waits for your approval</span>'
-        : '<span class="badge wait">Check for sensitive details and obtain approval when needed</span>';
+      r = r.charAt(0).toUpperCase() + r.slice(1);
+      $('g-out').innerHTML = '<b>Draft response</b>' + esc((r + ' ' + capital(biz)).trim());
+      $('g-flag').textContent = 'Before posting: check facts, leave out private details, and obtain approval for sensitive or negative replies at any rating.';
     }
     function capital(b) { return b === 'our team' ? '' : '— ' + b; }
-    ['g-name', 'g-biz', 'g-text'].forEach(function (id) { $(id).addEventListener('input', build); });
+    ['g-name', 'g-biz'].forEach(function (id) { $(id).addEventListener('input', build); });
     var copyButton = $('g-copy'), replyOutput = $('g-out');
     var copyStatus = document.createElement('div'), copyTimer;
     copyStatus.setAttribute('role', 'status');
