@@ -317,15 +317,13 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--brand);box-
 @keyframes bob{50%{transform:translateY(-8px)}}
 @media (prefers-reduced-motion:reduce){.float-note{animation:none}}
 
-/* Trade marquee */
-.marquee{border-block:1px solid var(--line);background:#fff;overflow:hidden;padding:18px 0}
-.marquee-track{display:flex;gap:44px;width:max-content;animation:scroll 38s linear infinite}
-.marquee:hover .marquee-track{animation-play-state:paused}
-.marquee a,.marquee span{display:flex;align-items:center;gap:10px;color:var(--ink-2);font-weight:600;white-space:nowrap;text-decoration:none}
+/* Home industry links */
+.marquee{border-block:1px solid var(--line);background:#fff;padding:12px 0}
+.marquee-track{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;padding-inline:20px}
+.marquee a{display:flex;align-items:center;gap:10px;min-height:32px;color:var(--ink-2);font-weight:600;white-space:nowrap;text-decoration:none}
+.marquee a[aria-hidden="true"]{display:none}
 .marquee a:hover{color:var(--brand)}
 .marquee i{width:8px;height:8px;border-radius:50%;background:var(--brand-2);display:inline-block}
-@keyframes scroll{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.marquee-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}}
 
 /* Try-it section */
 .try{position:relative;overflow:hidden;background:radial-gradient(800px 400px at 15% 0%,color-mix(in srgb,var(--brand-2) 30%,transparent),transparent 70%),linear-gradient(160deg,#0b1726,#0f2236 60%,var(--brand-ink));color:#cfdbe7}
