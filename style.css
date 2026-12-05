@@ -300,6 +300,12 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--brand);box-
   .cta-row .btn{flex:1 1 100%;justify-content:center}
 }
 .float-note.low{top:auto;bottom:-46px;left:-26px}@media(max-width:1000px){.float-note.low{left:12px}}
+@media (max-width:420px){
+  .pricing.pricing-standalone-plans{grid-template-columns:minmax(0,1fr)}
+  .pricing-standalone-plans .price{flex-wrap:wrap}
+  .pricing-standalone-plans .price-card .btn{padding-inline:12px;text-align:center}
+  .pricing-standalone-plans .price-card .btn svg{flex:none}
+}
 
 /* ===== v3: motion, try-it demos, tools, trade pages, guides ===== */
 .js [data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
