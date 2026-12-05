@@ -15,7 +15,7 @@ Key facts:
 - [Free review reply draft preview](https://ericmurrayy.github.io/gbp-review-care/try.html): makes a neutral starting draft from rating and tone. Optional review text is not analyzed, and the preview does not post to Google.
 - [Free review reply score checker](https://ericmurrayy.github.io/gbp-review-care/review-checker.html)
 - [FAQ](https://ericmurrayy.github.io/gbp-review-care/faq.html)
-- [Get started](https://ericmurrayy.github.io/gbp-review-care/contact.html)
+- [Contact us about this service](https://ericmurrayy.github.io/gbp-review-care/contact.html)
 
 ## Industries
 - [Google review replies for plumbing companies](https://ericmurrayy.github.io/gbp-review-care/for-plumbers.html)
