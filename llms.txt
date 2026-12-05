@@ -7,6 +7,8 @@ Key facts:
 - Review practices: no fake or paid reviews, no incentives, no review gating, no removal promises, no ranking guarantees.
 - No payment until the owner approves the setup plan; full refund if access cannot be provided.
 
+- [Pricing and comparison](https://ericmurrayy.github.io/gbp-review-care/pricing.html): plans, what is included, and how this service compares with other options
+
 ## Main pages
 - [Home](https://ericmurrayy.github.io/gbp-review-care/)
 - [How it works and pricing](https://ericmurrayy.github.io/gbp-review-care/product.html)
