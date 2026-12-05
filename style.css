@@ -501,6 +501,11 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 @media(max-width:360px){.split:has(> .mock-wrap > .report){grid-template-columns:minmax(0,1fr)}.report-head{flex-wrap:wrap;gap:4px 10px}.report .kpis{grid-template-columns:minmax(0,1fr)}.report .kpi{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-block:6px}}
 @media(max-width:360px){#industries .ind-grid{grid-template-columns:minmax(0,1fr)}}
 
+/* Keep a focused Home footer link clear of the sticky header on narrow screens. */
+@media(max-width:760px){
+  body:has(.marquee):has(.site-footer a:focus-visible) .site-header{transform:translateY(-100%)}
+}
+
 /* Keep Home checker controls and results inside the narrow panel at reader spacing. */
 @media(max-width:420px){
   #checker #check{grid-template-columns:minmax(0,1fr)}
