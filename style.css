@@ -513,3 +513,6 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
   #checker .range-top{column-gap:.5rem}
   #checker input[type=range]{display:block;margin-inline:0}
 }
+
+/* Keep keyboard-focused Review Checker footer links below the sticky header. */
+@media(max-width:760px){html:has(.page-hero + #checker):has(.site-footer a:focus-visible){scroll-padding-top:5rem}}
