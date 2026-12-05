@@ -262,10 +262,10 @@
       $('r-rate').textContent = Math.round(rr * 100) + '%';
       $('r-bar').style.width = Math.round(rr * 100) + '%';
       var tips = [];
-      if (neg > 0) tips.push('Reply to your ' + neg + ' unanswered negative review' + (neg > 1 ? 's' : '') + ' first. Those are the ones prospects read most closely.');
-      if (rr < 0.9) tips.push('Work back through older reviews: ' + (total - replied) + ' still have no reply.');
-      if (days > 2) tips.push('Aim to answer new reviews within two business days.');
-      if (!tips.length) tips.push('Great work. Keep replies personal and keep your hours current.');
+      if (neg > 0) tips.push('Review low-rated or sensitive feedback first. Check the facts before choosing a public reply or private follow-up, and leave out private details.');
+      if (rr < 0.9) tips.push('Check older reviews for unresolved issues or a chance to give a useful answer. Not every review needs a public thank-you.');
+      if (days > 2) tips.push('Set a review-checking routine your team can keep. Investigate and reply when it would be helpful.');
+      if (!tips.length) tips.push('Keep checking new feedback and make replies specific and helpful when you choose to respond.');
       $('r-tips').innerHTML = tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
     }
     ['k-total', 'k-replied', 'k-days', 'k-neg'].forEach(function (id) { $(id).addEventListener('input', function () { if (id === 'k-total') { $('k-replied').max = $('k-total').value; fill($('k-replied')); } grade(); }); });
