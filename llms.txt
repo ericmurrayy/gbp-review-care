@@ -15,6 +15,8 @@ Key facts:
 - [Free review reply draft preview](https://ericmurrayy.github.io/gbp-review-care/try.html): makes a neutral starting draft from rating and tone. Optional review text is not analyzed, and the preview does not post to Google.
 - [Free review reply score checker](https://ericmurrayy.github.io/gbp-review-care/review-checker.html)
 - [FAQ](https://ericmurrayy.github.io/gbp-review-care/faq.html)
+- [About](https://ericmurrayy.github.io/gbp-review-care/about.html): owner-approved Google review reply and profile care for local businesses, from Trade Teardown in Chelmsford, MA.
+- [Guides](https://ericmurrayy.github.io/gbp-review-care/guides.html): free guides and tools for replying to Google reviews and keeping your Business Profile accurate.
 - [Contact us about this service](https://ericmurrayy.github.io/gbp-review-care/contact.html)
 
 ## Industries
@@ -34,6 +36,15 @@ Key facts:
 - [Weekly Google Business Profile checklist for trades](https://ericmurrayy.github.io/gbp-review-care/guide-google-business-profile-checklist.html): The 10-minute weekly routine that keeps your hours, services and reviews in shape.
 - [How to get more Google reviews without breaking Google’s rules](https://ericmurrayy.github.io/gbp-review-care/guide-get-more-google-reviews.html): How to invite customers to share honest feedback without incentives or rating pressure.
 - [Fake or unfair Google reviews: what you can actually do](https://ericmurrayy.github.io/gbp-review-care/guide-report-fake-google-reviews.html): How to report reviews that break Google’s policies, and how to reply to the ones that stay.
+- [Google Business Profile changes: what to check](https://ericmurrayy.github.io/gbp-review-care/guide-google-business-profile-edit-status.html): Compare Google Business Profile updates and suggestions against your records, check edit status, and review the public listing before assuming a change went live.
+- [A practical Google Business Profile hours check](https://ericmurrayy.github.io/gbp-review-care/guide-google-business-profile-hours.html): Check normal and special Google Business Profile hours against your intended schedule, then review what customers can see.
+- [Google Business Profile manager access guide](https://ericmurrayy.github.io/gbp-review-care/guide-google-business-profile-manager-access.html): Understand what Google Business Profile Manager access allows, how to invite or remove a Manager without sharing your password, and what to agree on first.
+- [Google review alerts: a quick check](https://ericmurrayy.github.io/gbp-review-care/guide-google-review-alerts.html): Find Google Business Profile review notification settings, compare alerts against the reviews on your profile, and keep account access and customer details private.
+- [When Someone Demands Payment to Remove Google Reviews](https://ericmurrayy.github.io/gbp-review-care/guide-google-review-extortion.html): What to do if someone demands payment to remove Google reviews: preserve evidence, do not pay, and report the suspected extortion to Google.
+- [A Google review is missing: what an owner can check](https://ericmurrayy.github.io/gbp-review-care/guide-missing-google-reviews.html): A practical owner checklist for checking a missing Google review without assuming why it is absent or promising it will appear.
+- [Reading a Google review-reply report](https://ericmurrayy.github.io/gbp-review-care/guide-reading-google-review-reply-report.html): Questions owners can use to read a Google review-reply report, check date ranges, and distinguish submitted replies from those observed publicly.
+- [Suspicious Google listing calls](https://ericmurrayy.github.io/gbp-review-care/guide-suspicious-google-listing-calls.html): How to handle unexpected calls or texts about your Google Business Profile, verify notices in your own account, and protect passwords, codes, and payment details.
+- [Review reply worksheet](https://ericmurrayy.github.io/gbp-review-care/review-reply-worksheet.html): A printable worksheet for trade business owners to prepare polite, fact-checked Google review replies and keep private customer details out of public responses.
 
 ## Policies
 - [Terms](https://ericmurrayy.github.io/gbp-review-care/terms.html)
