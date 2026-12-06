@@ -62,6 +62,7 @@ Key facts:
 - [Terms](https://ericmurrayy.github.io/gbp-review-care/terms.html)
 - [Privacy](https://ericmurrayy.github.io/gbp-review-care/privacy.html)
 - [Refunds](https://ericmurrayy.github.io/gbp-review-care/refund.html)
+- [Google Business Profile suspended: how to appeal and what evidence helps](https://ericmurrayy.github.io/gbp-review-care/guide-google-business-profile-suspended.html): What Google says about suspended or disabled profiles, the evidence that can strengthen an appeal, how to submit it once, and what not to do.
 
 ## Related
 - [Trade Reception AI Website Receptionist](https://ericmurrayy.github.io/ai-website-receptionist/): Proposed website chat setup with owner-approved answers and callback planning, $299/month or $2,990/year
