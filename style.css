@@ -518,3 +518,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 @media(max-width:760px){html:has(.page-hero + #checker):has(.site-footer a:focus-visible){scroll-padding-top:5rem}}
 
 @media(min-width:761px){html:has(.page-hero + #checker):has(:is(.site-footer a, .cta-band a):focus-visible){scroll-padding-top:5rem}}
+
+
+/* Keep keyboard-focused Pricing footer links below the sticky header. */
+@media(max-width:760px){html:has(.pricing-standalone-plans):has(.site-footer a:focus-visible){scroll-padding-top:5rem}}
