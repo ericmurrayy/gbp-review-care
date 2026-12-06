@@ -29,6 +29,7 @@ Key facts:
 - [Google review replies for painting contractors](https://ericmurrayy.github.io/gbp-review-care/for-painters.html)
 - [Google review replies for pest control companies](https://ericmurrayy.github.io/gbp-review-care/for-pest-control.html)
 - [Google review replies for house cleaning companies](https://ericmurrayy.github.io/gbp-review-care/for-house-cleaning.html)
+- [Google review replies for tree service companies](https://ericmurrayy.github.io/gbp-review-care/for-tree-service.html)
 
 ## Guides
 - [How to reply to negative Google reviews (with examples)](https://ericmurrayy.github.io/gbp-review-care/guide-reply-to-negative-google-reviews.html): A calm, five-step method for responding to bad reviews without making things worse.
