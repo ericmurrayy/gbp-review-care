@@ -130,26 +130,51 @@
   /* ===== Review response checker ===== */
   var chk = $('check');
   if (chk) {
+    var totalInput = $('k-total'), repliedInput = $('k-replied'), daysInput = $('k-days'), negInput = $('k-neg');
+    var dependentRows = [repliedInput, daysInput, negInput].map(function (r) { return r.closest('.range'); });
+    var meterBar = $('r-bar'), meter = meterBar.parentElement, ge = $('r-grade'), tipList = $('r-tips');
     function grade() {
-      var total = +$('k-total').value, replied = Math.min(+$('k-replied').value, total), days = +$('k-days').value, neg = +$('k-neg').value;
-      $('o-total').textContent = total; $('o-replied').textContent = replied; $('o-days').textContent = days === 0 ? 'None' : days + ' days'; $('o-neg').textContent = neg;
-      var rr = total ? replied / total : 0;
+      var total = +totalInput.value, noReviews = total === 0;
+      $('o-total').textContent = total;
+      dependentRows.forEach(function (row) { row.hidden = noReviews; });
+      meter.style.display = noReviews ? 'none' : '';
+      if (noReviews) {
+        ge.textContent = 'N/A'; ge.style.background = '#475569';
+        $('r-score').textContent = 'N/A'; $('r-rate').textContent = 'N/A';
+        meterBar.style.width = '';
+        // A tip also signals readiness to the standalone checker's HTML-only fallback.
+        tipList.innerHTML = '<li>No reviews to score. With zero total reviews, the grade, score and reply rate are not applicable.</li>' +
+          '<li><a id="checker-zero-checklist-link" href="guide-google-business-profile-checklist.html" style="color:inherit;text-decoration:underline">Use the weekly checklist</a> to set a routine for checking new feedback. If your profile already has reviews, update the total to continue.</li>';
+        return;
+      }
+      var replied = Math.min(+repliedInput.value, total), days = +daysInput.value, neg = +negInput.value;
+      $('o-replied').textContent = replied; $('o-days').textContent = days === 0 ? 'None' : days + ' days'; $('o-neg').textContent = neg;
+      var rr = replied / total;
       var score = rr * 60 + (days === 0 ? 25 : days <= 2 ? 22 : days <= 7 ? 14 : days <= 30 ? 6 : 0) + (neg === 0 ? 15 : 0);
       score = Math.round(Math.max(0, Math.min(100, score)));
       var g = score >= 90 ? 'A' : score >= 75 ? 'B' : score >= 60 ? 'C' : score >= 40 ? 'D' : 'F';
       var col = { A: '#16a34a', B: '#65a30d', C: '#d97706', D: '#ea580c', F: '#dc2626' }[g];
-      var ge = $('r-grade'); ge.textContent = g; ge.style.background = col;
+      ge.textContent = g; ge.style.background = col;
       $('r-score').textContent = score + '/100';
       $('r-rate').textContent = Math.round(rr * 100) + '%';
-      $('r-bar').style.width = Math.round(rr * 100) + '%';
+      meterBar.style.width = Math.round(rr * 100) + '%';
       var tips = [];
       if (neg > 0) tips.push('Review low-rated or sensitive feedback first. Check the facts before choosing a public reply or private follow-up, and leave out private details.');
       if (rr < 0.9) tips.push('Check older reviews for unresolved issues or a chance to give a useful answer. Not every review needs a public thank-you.');
       if (days > 2) tips.push('Set a review-checking routine your team can keep. Investigate and reply when it would be helpful.');
       if (!tips.length) tips.push('Keep checking new feedback and make replies specific and helpful when you choose to respond.');
-      $('r-tips').innerHTML = tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+      tipList.innerHTML = tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
     }
-    ['k-total', 'k-replied', 'k-days', 'k-neg'].forEach(function (id) { $(id).addEventListener('input', function () { if (id === 'k-total') { $('k-replied').max = $('k-total').value; fill($('k-replied')); } grade(); }); });
+    [totalInput, repliedInput, daysInput, negInput].forEach(function (r) {
+      r.addEventListener('input', function () {
+        // A zero max would clamp and erase the buyer's previous reply count.
+        if (r === totalInput && +totalInput.value > 0) {
+          repliedInput.max = totalInput.value;
+          fill(repliedInput);
+        }
+        grade();
+      });
+    });
     grade();
   }
 })();
