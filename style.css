@@ -523,3 +523,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 
 /* Keep keyboard-focused Pricing footer links below the sticky header. */
 @media(max-width:760px){html:has(.pricing-standalone-plans):has(.site-footer a:focus-visible){scroll-padding-top:5rem}}
+
+body.reviews:has(a[href="https://support.google.com/business/?p=manage_appeals"]) .article a {
+  overflow-wrap: anywhere;
+}
