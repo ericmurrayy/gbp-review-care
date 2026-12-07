@@ -149,6 +149,15 @@
       }
       var replied = Math.min(+repliedInput.value, total), days = +daysInput.value, neg = +negInput.value;
       $('o-replied').textContent = replied; $('o-days').textContent = days === 0 ? 'None' : days + ' days'; $('o-neg').textContent = neg;
+      var unanswered = total - replied;
+      if (neg > unanswered) {
+        // Impossible counts: more unanswered low-rated reviews than unanswered reviews. Keep the visitor's values, grade nothing.
+        ge.textContent = 'N/A'; ge.style.background = '#475569';
+        $('r-score').textContent = 'N/A'; $('r-rate').textContent = 'N/A';
+        meterBar.style.width = '';
+        tipList.innerHTML = '<li>' + esc('These counts cannot all be true: ' + neg + ' unanswered low-rated review' + (neg === 1 ? '' : 's') + ' but only ' + unanswered + ' unanswered review' + (unanswered === 1 ? '' : 's') + ' (' + total + ' total minus ' + replied + ' with a reply). Lower the unanswered low-rated count or the reviews with a reply to see a score.') + '</li>';
+        return;
+      }
       var rr = replied / total;
       var score = rr * 60 + (days === 0 ? 25 : days <= 2 ? 22 : days <= 7 ? 14 : days <= 30 ? 6 : 0) + (neg === 0 ? 15 : 0);
       score = Math.round(Math.max(0, Math.min(100, score)));
