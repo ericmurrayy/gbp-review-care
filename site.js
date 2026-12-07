@@ -132,11 +132,14 @@
   if (chk) {
     var totalInput = $('k-total'), repliedInput = $('k-replied'), daysInput = $('k-days'), negInput = $('k-neg');
     var dependentRows = [repliedInput, daysInput, negInput].map(function (r) { return r.closest('.range'); });
+    var daysRow = daysInput.closest('.range');
     var meterBar = $('r-bar'), meter = meterBar.parentElement, ge = $('r-grade'), tipList = $('r-tips');
     function grade() {
       var total = +totalInput.value, noReviews = total === 0;
+      var replied = Math.min(+repliedInput.value, total), unanswered = total - replied;
+      var allAnswered = !noReviews && unanswered === 0;
       $('o-total').textContent = total;
-      dependentRows.forEach(function (row) { row.hidden = noReviews; });
+      dependentRows.forEach(function (row) { row.hidden = noReviews || (row === daysRow && allAnswered); });
       meter.style.display = noReviews ? 'none' : '';
       if (noReviews) {
         ge.textContent = 'N/A'; ge.style.background = '#475569';
@@ -147,9 +150,8 @@
           '<li><a id="checker-zero-checklist-link" href="guide-google-business-profile-checklist.html" style="color:inherit;text-decoration:underline">Use the weekly checklist</a> to set a routine for checking new feedback. If your profile already has reviews, update the total to continue.</li>';
         return;
       }
-      var replied = Math.min(+repliedInput.value, total), days = +daysInput.value, neg = +negInput.value;
+      var days = allAnswered ? 0 : +daysInput.value, neg = +negInput.value;
       $('o-replied').textContent = replied; $('o-days').textContent = days === 0 ? 'None' : days + ' days'; $('o-neg').textContent = neg;
-      var unanswered = total - replied;
       if (neg > unanswered) {
         // Impossible counts: more unanswered low-rated reviews than unanswered reviews. Keep the visitor's values, grade nothing.
         ge.textContent = 'N/A'; ge.style.background = '#475569';
