@@ -43,11 +43,14 @@
   var gen = $('gen');
   if (gen) {
     var stars = 5, tone = 'warm';
-    var sp = $('g-stars');
+    var sp = $('g-stars'), sampleEdited = false;
     for (var s = 1; s <= 5; s++) {
       (function (n) {
         var b = document.createElement('button'); b.type = 'button'; b.innerHTML = '&#9733;'; b.setAttribute('aria-label', n + ' star' + (n > 1 ? 's' : ''));
-        b.addEventListener('click', function () { stars = n; paint(); build(); }); sp.appendChild(b);
+        b.addEventListener('click', function () {
+          if (stars !== n) sampleEdited = true;
+          stars = n; paint(); build();
+        }); sp.appendChild(b);
       })(s);
     }
     var toneButtons = document.querySelectorAll('#g-tone button');
@@ -66,7 +69,7 @@
       b.addEventListener('click', function () { tone = b.dataset.t; paint(); build(); });
     });
     function build() {
-      var name = ($('g-name').value.trim().split(/\s+/)[0] || '').slice(0, 30);
+      var name = $('g-name').value.trim();
       var biz = ($('g-biz').value.trim() || 'our team').slice(0, 60);
       var hi = name ? 'Hi ' + name + ', ' : '';
       var r;
@@ -113,7 +116,13 @@
         copyTimer = setTimeout(function () { copyButton.textContent = 'Copy reply'; copyStatus.textContent = ''; }, 1600);
       }, manualCopy);
     });
-    $('g-sample').addEventListener('click', function () {
+    var sampleButton = $('g-sample'), sampleConfirm = $('g-sample-confirm');
+    var sampleName = $('g-name'), sampleText = $('g-text');
+    var seededName = '', seededText = '';
+    [sampleName, sampleText].forEach(function (field) {
+      field.addEventListener('input', function () { sampleEdited = true; });
+    });
+    function loadSample() {
       var samples = [
         [2, 'Dan', 'Tech showed up two hours late and nobody called. The price was also way more than the quote.'],
         [5, 'Maria', 'Fast, same-day service. Friendly tech who explained everything and left the place clean.'],
@@ -121,8 +130,27 @@
         [4, 'Priya', 'Good work and fair price, just took a while to get on the schedule.']
       ];
       var x = samples[Math.floor(Math.random() * samples.length)];
-      stars = x[0]; $('g-name').value = x[1]; $('g-text').value = x[2]; paint(); build();
+      stars = x[0]; sampleName.value = seededName = x[1]; sampleText.value = seededText = x[2];
+      sampleEdited = false;
+      paint(); build();
+    }
+    sampleButton.addEventListener('click', function () {
+      if (!sampleEdited && sampleName.value === seededName && sampleText.value === seededText) {
+        loadSample();
+      } else if (sampleConfirm && typeof sampleConfirm.showModal === 'function' && !sampleConfirm.open) {
+        // The browser restores focus to the invoker on Keep, Replace, and Escape.
+        sampleButton.focus({ preventScroll: true });
+        sampleConfirm.showModal();
+      }
     });
+    if (sampleConfirm) {
+      $('g-sample-keep').addEventListener('click', function () { sampleConfirm.close(); });
+      $('g-sample-replace').addEventListener('click', function () {
+        if (!sampleConfirm.open) return;
+        sampleConfirm.close();
+        loadSample();
+      });
+    }
     paint(); build();
     document.documentElement.classList.add('gen-ready');
   }

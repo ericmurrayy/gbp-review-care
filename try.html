@@ -19,7 +19,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=sample-keep-1">
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
 <link rel="alternate" type="text/plain" href="llms.txt" title="LLM summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Google review reply generator", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "url": "https://ericmurrayy.github.io/gbp-review-care/try.html", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "provider": {"@id": "https://ericmurrayy.github.io/gbp-review-care/#org"}}</script>
@@ -49,12 +49,17 @@
 <div>
 <div id="gen-fallback"><p class="notice">The reply draft tool is unavailable right now. Use the <a href="review-reply-worksheet.html">free printable review reply worksheet</a> to draft your reply instead.</p></div>
 <div class="gen" id="gen">
-<div class="row2"><div><label for="g-name">Reviewer&rsquo;s public first name (optional)</label><input id="g-name" maxlength="40" placeholder="e.g. Maria"></div><div><label for="g-biz">Your business</label><input id="g-biz" maxlength="60" placeholder="e.g. Example Plumbing"></div></div>
+<div class="row2"><div><label for="g-name">Reviewer&rsquo;s public given name (optional)</label><input id="g-name" maxlength="40" aria-describedby="g-name-guidance" placeholder="e.g. Mary Jane"><p id="g-name-guidance">Use the given name the reviewer uses publicly, not their full name. Leave blank if unsure.</p></div><div><label for="g-biz">Your business</label><input id="g-biz" maxlength="60" placeholder="e.g. Example Plumbing"></div></div>
 <label style="margin-top:12px">Star rating</label><div class="star-pick" id="g-stars" role="group" aria-label="Star rating"></div>
-<label for="g-text">Review text (optional, for your reference)</label><p id="g-text-guidance">Leave out private names, addresses, and contact details. You can skip this optional field.</p><textarea id="g-text" aria-describedby="g-text-guidance" rows="3" maxlength="600" placeholder="Paste the review here&hellip;"></textarea>
+<label for="g-text">Review text (optional, for your reference)</label><p id="g-text-guidance">Leave out private names, addresses, and contact details. You can skip this optional field.</p><textarea id="g-text" aria-describedby="g-text-guidance" rows="3" placeholder="Paste the review here&hellip;"></textarea>
 <label style="margin-top:12px">Tone</label><div class="seg" id="g-tone" role="group" aria-label="Tone"><button type="button" class="on" data-t="warm">Warm</button><button type="button" data-t="pro">Professional</button><button type="button" data-t="short">Short</button></div>
 <div class="gen-out" id="g-out" aria-live="polite"></div>
 <div class="gen-foot"><span id="g-flag"></span><span style="display:flex;gap:8px"><button type="button" class="btn ghost sm" id="g-sample">Load a sample</button><button type="button" class="btn sm" id="g-copy">Copy reply</button></span></div>
+<dialog id="g-sample-confirm" aria-labelledby="g-sample-title" aria-describedby="g-sample-warning">
+<h2 id="g-sample-title">Replace your review details?</h2>
+<p id="g-sample-warning">Loading a fictional sample replaces the reviewer name, review text, and star rating.</p>
+<div class="sample-actions"><button type="button" class="btn sm" id="g-sample-keep" autofocus>Keep my details</button><button type="button" class="btn ghost sm" id="g-sample-replace">Replace with sample</button></div>
+</dialog>
 </div>
 <p class="demo-note">Runs in your browser. Nothing you type is sent anywhere.</p>
 </div>
@@ -77,7 +82,7 @@
 </div>
 <div class="foot-bottom"><span>&copy; 2026 Trade Teardown — Eric Murray. All rights reserved. Photos: <a href="https://unsplash.com/license">Unsplash License</a>.</span><span>Monthly or annual &middot; <a href="/gbp-review-care/refund.html">Cancellation terms</a> &middot; No setup until you approve</span></div>
 </div></footer>
-<script src="site.js?v=4" defer></script>
+<script src="site.js?v=sample-keep-1" defer></script>
 <script>(function(){try{var r=document.referrer?new URL(document.referrer).host:'';new Image().src='https://hermes.murrayshq.com/hit?s=gbp-review-care&p='+encodeURIComponent(location.pathname)+'&r='+encodeURIComponent(r)}catch(e){}})();</script>
 </body>
 </html>
