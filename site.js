@@ -124,6 +124,7 @@
       stars = x[0]; $('g-name').value = x[1]; $('g-text').value = x[2]; paint(); build();
     });
     paint(); build();
+    document.documentElement.classList.add('gen-ready');
   }
 
   /* ===== Review response checker ===== */
