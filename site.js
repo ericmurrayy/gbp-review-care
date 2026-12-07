@@ -70,7 +70,7 @@
     });
     function build() {
       var name = $('g-name').value.trim();
-      var biz = ($('g-biz').value.trim() || 'our team').slice(0, 60);
+      var biz = $('g-biz').value.trim();
       var hi = name ? 'Hi ' + name + ', ' : '';
       var r;
       if (stars <= 3) {
@@ -83,10 +83,9 @@
             : 'thank you for taking the time to share your experience with us. We appreciate hearing from you.');
       }
       r = r.charAt(0).toUpperCase() + r.slice(1);
-      $('g-out').innerHTML = '<b>Draft response</b>' + esc((r + ' ' + capital(biz)).trim());
+      $('g-out').innerHTML = '<b>Draft response</b>' + esc(r + (biz ? ' — ' + biz : ''));
       $('g-flag').textContent = 'Before posting: check facts, leave out private details, and obtain approval for sensitive or negative replies at any rating.';
     }
-    function capital(b) { return b === 'our team' ? '' : '— ' + b; }
     ['g-name', 'g-biz'].forEach(function (id) { $(id).addEventListener('input', build); });
     var copyButton = $('g-copy'), replyOutput = $('g-out');
     var copyStatus = document.createElement('div'), copyTimer;

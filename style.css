@@ -377,7 +377,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--brand);box-
 .seg button{border:0;background:none;border-radius:8px;padding:8px 14px;font:600 .86rem var(--font);color:var(--muted);cursor:pointer}
 .seg button.on{background:#fff;color:var(--ink);box-shadow:var(--shadow-sm)}
 .gen .row2{margin-bottom:4px}
-.gen-out{margin-top:16px;border-left:3px solid var(--brand);background:var(--brand-tint);border-radius:0 14px 14px 0;padding:14px 16px;min-height:110px;font-size:.95rem;color:var(--ink-2);white-space:pre-wrap}
+.gen-out{margin-top:16px;border-left:3px solid var(--brand);background:var(--brand-tint);border-radius:0 14px 14px 0;padding:14px 16px;min-height:110px;font-size:.95rem;color:var(--ink-2);white-space:pre-wrap;overflow-wrap: anywhere}
 .gen-out b{display:block;font-size:.78rem;color:var(--brand-ink);margin-bottom:4px}
 .gen-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
 .btn.sm{padding:9px 14px;font-size:.88rem;border-radius:10px}
