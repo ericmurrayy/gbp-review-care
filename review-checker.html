@@ -20,6 +20,18 @@
 <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
 <link rel="stylesheet" href="style.css?v=3">
+<style>
+/* The last step of the existing calculation fills the tips list. Until then,
+   show the manual path instead of an empty meter or inactive sliders. */
+#check > .tool-in, #check .checker-reading { display: none; }
+#check .tool-out { grid-column: 1 / -1; }
+#checker-unavailable a { color: inherit; text-decoration: underline; }
+#check:has(#r-tips > li) > .tool-in,
+#check:has(#r-tips > li) .checker-reading { display: block; }
+#check:has(#r-tips > li) .checker-score-head { display: flex; }
+#check:has(#r-tips > li) .tool-out { grid-column: auto; }
+#check:has(#r-tips > li) #checker-unavailable { display: none; }
+</style>
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
 <link rel="alternate" type="text/plain" href="llms.txt" title="LLM summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Review reply score checker", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "url": "https://ericmurrayy.github.io/gbp-review-care/review-checker.html", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "provider": {"@id": "https://ericmurrayy.github.io/gbp-review-care/#org"}}</script>
@@ -45,9 +57,10 @@
 <div class="range"><div class="range-top"><label for="k-neg">Unanswered reviews of 3 stars or less</label><output id="o-neg"></output></div><input type="range" id="k-neg" min="0" max="20" step="1" value="2" aria-describedby="hint-neg"><small id="hint-neg">A low rating is a reason to look closer, not an instruction to reply.</small></div>
 </div>
 <div class="tool-out" aria-live="polite">
-<div style="display:flex;gap:18px;align-items:center"><div class="grade" id="r-grade">B</div><div><h3>Illustrative reply score</h3><div class="big" id="r-score" style="font-size:2.4rem;margin:0">0/100</div></div></div>
-<p class="sub" style="margin-top:10px">Reply rate <b id="r-rate" style="color:#fff">0%</b></p><div class="meter"><i id="r-bar"></i></div>
-<hr><h3 style="margin-bottom:6px">What to do next</h3><ul id="r-tips" class="sub" style="padding-left:18px;margin:0 0 14px"></ul>
+<div class="checker-reading checker-score-head" style="gap:18px;align-items:center"><div class="grade" id="r-grade"></div><div><h3>Illustrative reply score</h3><div class="big" id="r-score" style="font-size:2.4rem;margin:0"></div></div></div>
+<p class="sub checker-reading" style="margin-top:10px">Reply rate <b id="r-rate" style="color:#fff"></b></p><div class="meter checker-reading"><i id="r-bar"></i></div>
+<hr class="checker-reading"><h3 class="checker-reading" style="margin-bottom:6px">What to do next</h3><ul id="r-tips" class="sub checker-reading" style="padding-left:18px;margin:0 0 14px"></ul>
+<p id="checker-unavailable">No score is available yet. <a id="checker-unavailable-link" href="guide-google-business-profile-checklist.html">Use the weekly checklist</a> to review your reply routine manually.</p>
 <a class="btn light" href="contact.html?plan=monthly" style="align-self:flex-start">Ask about review care ($249/mo) <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </div></div>
 </div></section>
