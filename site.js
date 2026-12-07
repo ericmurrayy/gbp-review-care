@@ -178,7 +178,10 @@
         return;
       }
       var days = allAnswered ? 0 : +daysInput.value, neg = +negInput.value;
-      $('o-replied').textContent = replied; $('o-days').textContent = days === 0 ? 'None' : days + ' days'; $('o-neg').textContent = neg;
+      $('o-replied').textContent = replied;
+      $('o-days').textContent = allAnswered ? 'None' :
+        days === 0 ? '0 days (less than 1 day)' : days === 1 ? '1 day' : days + ' days';
+      $('o-neg').textContent = neg;
       if (neg > unanswered) {
         // Impossible counts: more unanswered low-rated reviews than unanswered reviews. Keep the visitor's values, grade nothing.
         ge.textContent = 'N/A'; ge.style.background = '#475569';
@@ -194,8 +197,12 @@
       var col = { A: '#16a34a', B: '#65a30d', C: '#d97706', D: '#ea580c', F: '#dc2626' }[g];
       ge.textContent = g; ge.style.background = col;
       $('r-score').textContent = score + '/100';
-      $('r-rate').textContent = Math.round(rr * 100) + '%';
-      meterBar.style.width = Math.round(rr * 100) + '%';
+      var percent = rr * 100, roundedPercent = Math.round(percent);
+      var roundsToEmpty = replied > 0 && roundedPercent === 0;
+      var roundsToFull = !allAnswered && roundedPercent === 100;
+      $('r-rate').textContent = roundsToEmpty ? '<1%' : roundsToFull ? '>99%' : roundedPercent + '%';
+      // Leave enough room below 100% for CSSOM to serialize a partial meter.
+      meterBar.style.width = (roundsToEmpty ? percent : roundsToFull ? Math.min(percent, 99.9999) : roundedPercent) + '%';
       var tips = [];
       if (neg > 0) tips.push('Review low-rated or sensitive feedback first. Check the facts before choosing a public reply or private follow-up, and leave out private details.');
       if (rr < 0.9) tips.push('Check older reviews for unresolved issues or a chance to give a useful answer. Not every review needs a public thank-you.');
