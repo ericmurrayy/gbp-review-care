@@ -161,6 +161,24 @@
     var dependentRows = [repliedInput, daysInput, negInput].map(function (r) { return r.closest('.range'); });
     var countInputs = [totalInput, repliedInput, negInput], daysRow = daysInput.closest('.range');
     var meterBar = $('r-bar'), meter = meterBar.parentElement, ge = $('r-grade'), tipList = $('r-tips');
+    // Cached HTML still has sliders. Set the reply ceiling once, never from the entered total.
+    if (repliedInput.type === 'range' && totalInput.type === 'range') {
+      repliedInput.max = totalInput.max;
+      fill(repliedInput);
+    }
+    var countFields = countInputs.map(function (input) {
+      var suffix = input.id.slice(2), note = $('error-' + suffix);
+      if (!note) {
+        var hint = input.closest('.range').querySelector('small');
+        if (!hint.id) hint.id = 'hint-' + suffix;
+        input.setAttribute('aria-describedby', hint.id);
+        note = document.createElement('strong');
+        note.id = 'error-' + suffix;
+        hint.appendChild(document.createTextNode(' '));
+        hint.appendChild(note);
+      }
+      return { input: input, note: note, output: $('o-' + suffix) };
+    });
     function readCount(input, errors) {
       var raw = input.value, count = Number(raw);
       if (!raw) errors[input.id] = 'Enter a count.';
@@ -171,9 +189,10 @@
     }
     function showCountErrors(errors) {
       var messages = [];
-      countInputs.forEach(function (input) {
-        var message = errors[input.id] || '', note = $('error-' + input.id.slice(2));
-        if (note.textContent !== message) note.textContent = message;
+      countFields.forEach(function (field) {
+        var input = field.input, message = errors[input.id] || '';
+        if (field.note.textContent !== message) field.note.textContent = message;
+        if (field.output) field.output.textContent = input.value;
         if (message) {
           input.setAttribute('aria-invalid', 'true');
           messages.push(input.labels[0].textContent + ': ' + message);

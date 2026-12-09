@@ -1,8 +1,8 @@
 // Run with Node 22+ inside a loopback-only network namespace:
 // unshare -Urn sh -c 'ip link set lo up && exec node "$@"' sh \
-//   .github/tests/review-checker.mjs /path/to/chrome /optional/screenshot-directory
+//   .github/tests/review-checker.mjs /path/to/chrome [/optional/screenshot-directory] [--cached-html]
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -10,13 +10,23 @@ import { setTimeout as pause } from 'node:timers/promises';
 import { createServer } from 'node:http';
 import { join } from 'node:path';
 
-const [chrome, screenshots] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const cachedHtml = args.includes('--cached-html');
+const [chrome, screenshots] = args.filter(arg => arg !== '--cached-html');
 assert(chrome, 'Pass the installed Chrome executable');
+const root = new URL('../../', import.meta.url);
+// Use the actual deployed pre-change HTML; only the script and other assets come from the working tree.
+const previousHtml = '026a45399406903620773229508d9ac22c13f08c';
 const files = new Map(await Promise.all(Object.entries({
   'index.html': 'text/html; charset=utf-8', 'review-checker.html': 'text/html; charset=utf-8',
   'site.js': 'text/javascript', 'style.css': 'text/css', 'inter.woff2': 'font/woff2',
   'favicon.svg': 'image/svg+xml',
-}).map(async ([name, mime]) => [`/${name}`, [mime, await readFile(new URL(`../../${name}`, import.meta.url))]])));
+}).map(async ([name, mime]) => {
+  const contents = cachedHtml && name.endsWith('.html')
+    ? execFileSync('git', ['show', `${previousHtml}:${name}`], {cwd:root})
+    : await readFile(new URL(name, root));
+  return [`/${name}`, [mime, contents]];
+})));
 const served = [];
 const server = createServer((req, res) => {
   const path = req.url.split('?')[0];
@@ -121,9 +131,10 @@ try {
   };
   const failures = [];
   for (const file of ['review-checker', 'index']) for (const width of [320, 1280]) {
-    const subject = `${file} ${width}px`;
+    const subject = `${file} ${width}px${cachedHtml ? ' (cached HTML)' : ''}`;
     await cmd('Emulation.setDeviceMetricsOverride', {width,height:950,deviceScaleFactor:1,mobile:false});
     const responseStart = responses.length;
+    const errorStart = errors.length;
     const url = `${origin}/${file}.html`;
     const { errorText } = await cmd('Page.navigate', {url});
     assert(!errorText, errorText);
@@ -131,11 +142,16 @@ try {
     for (let i = 0; i < 50 && !(await isReady()); i++) await pause(50);
     assert(await isReady(), `Document not ready: ${subject}`);
     await evaluate('document.fonts.ready.then(() => true)');
-    assert(responses.slice(responseStart).some(url => url.startsWith(`${origin}/site.js?v=`)), 'real checker script loaded');
+    const scriptUrl = `${origin}/site.js?v=${cachedHtml ? 'checker-display-1' : ''}`;
+    assert(responses.slice(responseStart).some(url => url.startsWith(scriptUrl)), 'real checker script loaded');
+    assert.deepEqual(errors.slice(errorStart).map(error => error.exception?.description || error.text), [], `${subject}: checker initialization`);
+    const countLabels = () => evaluate(`['total','replied','neg'].map(id => document.getElementById('o-' + id).textContent)`);
     const initial = await read();
     assert.deepEqual([initial.total,initial.replied,initial.rate,initial.score], ['40','12','30%','24/100']);
+    if (cachedHtml) assert.deepEqual(await countLabels(), ['40','12','2']);
     await edit('k-total', '9');
     const conflict = await read();
+    if (cachedHtml) assert.deepEqual(await countLabels(), ['9','12','2']);
     await edit('k-total', '40');
     const restored = await read();
     console.log(`${subject}: total 9 → ${conflict.replied} replies, ${conflict.rate}, ${conflict.score}; total restored → ${restored.replied} replies, ${restored.rate}, ${restored.score}`);
@@ -148,10 +164,11 @@ try {
     } catch (error) { failures.push(`${subject}: ${error.message}`); continue; }
     await edit('k-total', '9');
     await layout(width);
-    if (width === 320) await snap(file, 'correction');
+    if (width === 320) await snap(file, cachedHtml ? 'cached-correction' : 'correction');
     await edit('k-replied', '5');
     const corrected = await read();
     assert.deepEqual([corrected.replied,corrected.rate,corrected.score,corrected.replyError], ['5','56%','39/100',null]);
+    if (cachedHtml) assert.deepEqual(await countLabels(), ['9','5','2']);
     await layout(width);
     await edit('k-total', '0');
     const zero = await read();
@@ -160,6 +177,14 @@ try {
     assert.equal(await evaluate("document.getElementById('checker-zero-checklist-link').getAttribute('href')"), 'guide-google-business-profile-checklist.html');
     await edit('k-total', '9');
     assert.deepEqual(await read(), corrected);
+    if (cachedHtml) {
+      await edit('k-total', '50');
+      await edit('k-replied', '45');
+      assert.deepEqual(await countLabels(), ['50','45','2']);
+      assert.deepEqual([(await read()).rate,(await read()).score], ['90%','60/100']);
+      console.log(`${subject}: retained slider values, live labels, explicit correction, zero and recovery, layout PASS`);
+      continue;
+    }
     // Whole counts are exact, not silently coerced or limited by the old sliders.
     for (const [value, message] of [['', /Enter a count/], ['5.5', /digits only/], ['9007199254740992', /too large/]]) {
       await edit('k-replied', value);
