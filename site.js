@@ -83,37 +83,63 @@
             : 'thank you for taking the time to share your experience with us. We appreciate hearing from you.');
       }
       r = r.charAt(0).toUpperCase() + r.slice(1);
-      $('g-out').innerHTML = '<b>Draft response</b>' + esc(r + (biz ? ' — ' + biz : ''));
+      var text = r + (biz ? ' — ' + biz : '');
+      if (text !== draftText) {
+        draftText = text;
+        draftRevision++;
+        var heading = document.createElement('b');
+        heading.textContent = 'Draft response';
+        replyOutput.replaceChildren(heading, text);
+        resetCopyFeedback();
+      }
       $('g-flag').textContent = 'Before posting: check facts, leave out private details, and obtain approval for sensitive or negative replies at any rating.';
     }
     ['g-name', 'g-biz'].forEach(function (id) { $(id).addEventListener('input', build); });
     var copyButton = $('g-copy'), replyOutput = $('g-out');
+    var draftText, draftRevision = 0, copyPending = false;
     var copyStatus = document.createElement('div'), copyTimer;
     copyStatus.setAttribute('role', 'status');
     replyOutput.after(copyStatus);
-    copyButton.addEventListener('click', function () {
-      var t = replyOutput.innerText.replace(/^(Draft|Suggested) response\s*/, '');
+    function resetCopyFeedback() {
       clearTimeout(copyTimer);
-      copyButton.textContent = 'Copy reply';
+      copyButton.textContent = copyPending ? 'Copying…' : 'Copy reply';
       copyStatus.textContent = '';
+    }
+    copyButton.addEventListener('click', function () {
+      if (copyPending) {
+        copyStatus.textContent = 'A copy is in progress. Try again when Copy reply is back.';
+        return;
+      }
+      var t = replyOutput.innerText.replace(/^(Draft|Suggested) response\s*/, '');
+      var revision = draftRevision;
+      resetCopyFeedback();
       function manualCopy() {
-        if (replyOutput.innerText.replace(/^(Draft|Suggested) response\s*/, '') === t) {
-          var selection = window.getSelection(), range = document.createRange();
-          if (selection) {
-            range.selectNodeContents(replyOutput);
-            range.setStartAfter(replyOutput.firstElementChild);
-            selection.removeAllRanges();
-            selection.addRange(range);
-          }
+        var selection = window.getSelection(), range = document.createRange();
+        if (selection) {
+          range.selectNodeContents(replyOutput);
+          range.setStartAfter(replyOutput.firstElementChild);
+          selection.removeAllRanges();
+          selection.addRange(range);
         }
         copyStatus.textContent = 'Automatic copy unavailable. Copy the reply text manually.';
       }
       if (!navigator.clipboard || !navigator.clipboard.writeText) { manualCopy(); return; }
-      navigator.clipboard.writeText(t).then(function () {
+      // An issued clipboard write cannot be cancelled by editing the draft.
+      copyPending = true;
+      copyButton.textContent = 'Copying…';
+      function finishWrite(copied) {
+        copyPending = false;
+        resetCopyFeedback();
+        if (revision !== draftRevision) return;
+        if (!copied) { manualCopy(); return; }
         copyButton.textContent = 'Copied';
         copyStatus.textContent = 'Reply copied.';
-        copyTimer = setTimeout(function () { copyButton.textContent = 'Copy reply'; copyStatus.textContent = ''; }, 1600);
-      }, manualCopy);
+        copyTimer = setTimeout(resetCopyFeedback, 1600);
+      }
+      var write;
+      try { write = navigator.clipboard.writeText(t); }
+      catch (err) { finishWrite(false); return; }
+      write.then(function () { finishWrite(true); }, function () { finishWrite(false); });
     });
     var sampleButton = $('g-sample'), sampleConfirm = $('g-sample-confirm');
     var sampleName = $('g-name'), sampleText = $('g-text');
