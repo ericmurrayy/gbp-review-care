@@ -31,11 +31,41 @@
       }
     });
   });
-  // Contact form: a ticked callback box needs a phone number.
+  // Contact form only: require a callback number without rewriting what was typed.
   document.addEventListener('DOMContentLoaded', function () {
-    var box = document.querySelector('input[name="callback_consent"]'), phone = document.getElementById('contact-phone');
+    var form = document.getElementById('intake');
+    if (!form) return;
+    var box = form.elements.callback_consent, phone = form.elements.phone;
+    var status = document.getElementById('contact-phone-status'), error = document.getElementById('contact-phone-error');
     if (!box || !phone) return;
-    var sync = function () { phone.required = box.checked; };
-    box.addEventListener('change', sync); sync();
+    // US number with optional 1/+1, common separators, and x/ext./# extension.
+    var pattern = ' *(?:\\+?1[ .\\-]?)?(?:\\([0-9]{3}\\)|[0-9]{3})[ .\\-]?[0-9]{3}[ .\\-]?[0-9]{4}(?: *(?:[xX]|[eE][xX][tT]\\.?|#) *[0-9]+)? *';
+    function showError() {
+      if (phone.validity.valid) {
+        phone.removeAttribute('aria-invalid');
+        error.hidden = true;
+        error.textContent = '';
+      } else {
+        error.textContent = phone.validity.valueMissing
+          ? 'Enter your phone number to request a callback.'
+          : 'Enter a 10-digit US phone number, like (508) 555-0142.';
+        error.hidden = false;
+        phone.setAttribute('aria-invalid', 'true');
+      }
+    }
+    function sync() {
+      phone.required = box.checked;
+      if (status) status.textContent = box.checked ? '(required for callback)' : '(optional)';
+      if (box.checked) phone.pattern = pattern;
+      else phone.removeAttribute('pattern');
+      if (error && !error.hidden) showError();
+    }
+    if (error) {
+      phone.addEventListener('invalid', showError);
+      phone.addEventListener('input', function () { if (!error.hidden) showError(); });
+    }
+    box.addEventListener('change', sync);
+    window.addEventListener('pageshow', sync);
+    sync();
   });
 })();

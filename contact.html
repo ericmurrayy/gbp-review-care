@@ -60,7 +60,7 @@
 </div>
 <div class="row2">
 <div class="field"><label for="contact-business">Business name <span class="opt">(optional)</span></label><input id="contact-business" name="business" autocomplete="organization" maxlength="200"></div>
-<div class="field"><label for="contact-phone">Phone <span class="opt">(optional)</span></label><input id="contact-phone" name="phone" type="tel" autocomplete="tel" maxlength="40"></div>
+<div class="field"><label for="contact-phone">Phone <span class="opt" id="contact-phone-status">(optional)</span></label><input id="contact-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" aria-describedby="contact-phone-error"><p class="fine" id="contact-phone-error" style="margin:0;color:#9f2525" hidden></p></div>
 <!-- voice-line: callback opt-in --><div class="field"><label for="contact-besttime">Best time to call <span class="opt">(optional)</span></label><input id="contact-besttime" name="best_time" maxlength="80" placeholder="e.g. weekdays after 4 PM"></div><div class="field" style="grid-column:1/-1"><label style="display:flex;gap:10px;align-items:flex-start;font-weight:500"><input type="checkbox" name="callback_consent" value="yes - visitor asked for a callback" style="width:auto;margin-top:4px"><span>Please call me back about this inquiry at the phone number above. <span class="opt">(Optional. A person returns the call; we only call people who tick this box, and only about this inquiry. Not a marketing list.)</span></span></label></div>
 </div>
 <div class="row2">
@@ -92,7 +92,7 @@
 <!-- voice-line: Lauren AI voice assistant (ElevenLabs) -->
 <style>@media (max-width:760px){.sticky-cta.show,.sticky-cta:focus{right:84px}}</style>
 <elevenlabs-convai agent-id="agent_0001m9dec6c2fbb9p34qcwrhm9e6" dynamic-variables='{"site": "GBP Review Care site"}'></elevenlabs-convai>
-<script src="voice-line.js?v=2" defer></script>
+<script src="voice-line.js?v=3" defer></script>
 <script src="https://unpkg.com/@elevenlabs/convai-widget-embed@0.31.1" async type="text/javascript"></script>
 </body>
 </html>
