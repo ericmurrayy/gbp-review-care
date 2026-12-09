@@ -38,8 +38,8 @@
     var box = form.elements.callback_consent, phone = form.elements.phone;
     var status = document.getElementById('contact-phone-status'), error = document.getElementById('contact-phone-error');
     if (!box || !phone) return;
-    // US number with optional 1/+1, common separators, and x/ext./# extension.
-    var pattern = ' *(?:\\+?1[ .\\-]?)?(?:\\([0-9]{3}\\)|[0-9]{3})[ .\\-]?[0-9]{3}[ .\\-]?[0-9]{4}(?: *(?:[xX]|[eE][xX][tT]\\.?|#) *[0-9]+)? *';
+    // NANP area and exchange codes start with 2–9; keep existing US formatting options.
+    var pattern = ' *(?:\\+?1[ .\\-]?)?(?:\\([2-9][0-9]{2}\\)|[2-9][0-9]{2})[ .\\-]?[2-9][0-9]{2}[ .\\-]?[0-9]{4}(?: *(?:[xX]|[eE][xX][tT]\\.?|#) *[0-9]+)? *';
     function showError() {
       if (phone.validity.valid) {
         phone.removeAttribute('aria-invalid');
