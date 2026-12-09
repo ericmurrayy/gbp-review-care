@@ -206,11 +206,15 @@
       return { input: input, note: note, output: $('o-' + suffix) };
     });
     function readCount(input, errors) {
-      var raw = input.value, count = Number(raw);
+      var raw = input.value;
       if (!raw) errors[input.id] = 'Enter a count.';
-      else if (/[^0-9]/.test(raw)) errors[input.id] = 'Use a whole number with digits only.';
-      else if (!Number.isSafeInteger(count)) errors[input.id] = 'This count is too large. Enter 9,007,199,254,740,991 or less using digits only.';
-      else return count;
+      else if (!/^(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)$/.test(raw)) {
+        errors[input.id] = 'Use a whole number like 1200 or 1,200.';
+      } else {
+        var count = Number(raw.replace(/,/g, ''));
+        if (Number.isSafeInteger(count)) return count;
+        errors[input.id] = 'This count is too large. Enter 9,007,199,254,740,991 or less.';
+      }
       return null;
     }
     function showCountErrors(errors) {

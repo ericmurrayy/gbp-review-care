@@ -213,12 +213,35 @@ try {
       continue;
     }
     // Whole counts are exact, not silently coerced or limited by the old sliders.
-    for (const [value, message] of [['', /Enter a count/], ['5.5', /digits only/], ['9007199254740992', /too large/]]) {
+    for (const [value, message] of [['', /Enter a count/], ['5.5', /whole number/], ['9007199254740992', /too large/]]) {
       await edit('k-replied', value);
       const malformed = await read();
       assert.deepEqual([malformed.score,malformed.replyError,malformed.meter], ['N/A','true',false]);
       assert.match(malformed.replyDescription, message);
     }
+    await edit('k-total', '2500');
+    await edit('k-replied', '1200');
+    await edit('k-neg', '1000');
+    const unformatted = await read();
+    assert.notEqual(unformatted.score, 'N/A');
+    await edit('k-total', '2,500');
+    await edit('k-replied', '1,200');
+    await edit('k-neg', '1,000');
+    const formatted = await read();
+    try {
+      assert.deepEqual([formatted.rate,formatted.score,formatted.replyError,formatted.meter],
+        [unformatted.rate,unformatted.score,null,true], 'pasted comma-grouped counts must score like plain digits');
+    } catch (error) { failures.push(`${subject}: ${error.message}`); continue; }
+    await layout(width);
+    if (width === 320) await snap(file, 'comma-counts');
+    for (const value of ['1,20', '12,00', '1,,200', '-1,200', '9,007,199,254,740,992']) {
+      await edit('k-replied', value);
+      const malformed = await read();
+      assert.deepEqual([malformed.score,malformed.replyError,malformed.meter], ['N/A','true',false], `refuse ${value}`);
+    }
+    await edit('k-replied', '1,200');
+    assert.equal((await read()).score, unformatted.score, 'score returns after correcting pasted count');
+    await edit('k-neg', '2');
     await edit('k-total', '325');
     await edit('k-replied', '300');
     assert.deepEqual([(await read()).rate,(await read()).score], ['92%','61/100']);
