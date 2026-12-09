@@ -149,8 +149,30 @@ try {
     const initial = await read();
     assert.deepEqual([initial.total,initial.replied,initial.rate,initial.score], ['40','12','30%','24/100']);
     if (cachedHtml) assert.deepEqual(await countLabels(), ['40','12','2']);
+    // Observe HTML writes only while native edits render the correction state.
+    await evaluate(`(() => {
+      const list = document.getElementById('r-tips');
+      const html = Object.getOwnPropertyDescriptor(Element.prototype, 'innerHTML');
+      list.correctionHtmlWrites = 0;
+      Object.defineProperty(list, 'innerHTML', {
+        configurable: true,
+        get() { return html.get.call(this); },
+        set(value) {
+          if (document.getElementById('r-score').textContent === 'N/A') this.correctionHtmlWrites++;
+          html.set.call(this, value);
+        }
+      });
+    })()`);
     await edit('k-total', '9');
     const conflict = await read();
+    const correctionList = await evaluate(`(() => {
+      const list = document.getElementById('r-tips');
+      const items = Array.from(list.children, item => [item.tagName, item.textContent, item.childElementCount]);
+      const htmlWrites = list.correctionHtmlWrites;
+      delete list.innerHTML;
+      delete list.correctionHtmlWrites;
+      return {items, htmlWrites, replyLabel: document.getElementById('k-replied').labels[0].textContent};
+    })()`);
     if (cachedHtml) assert.deepEqual(await countLabels(), ['9','12','2']);
     await edit('k-total', '40');
     const restored = await read();
@@ -160,6 +182,11 @@ try {
       assert.match(conflict.replyDescription, /cannot exceed total/i);
       assert.equal(conflict.replyError, 'true');
       assert.match(conflict.tips, /correct/i);
+      assert.deepEqual(correctionList.items, [
+        ['LI', 'Correct the marked counts to see your score.', 0],
+        ['LI', `${correctionList.replyLabel}: Reviews with a reply cannot exceed total reviews.`, 0],
+      ], 'correction list shows the unchanged copy as plain text');
+      assert.equal(correctionList.htmlWrites, 0, 'correction list must render without innerHTML writes');
       assert.deepEqual([restored.replied,restored.rate,restored.score,restored.replyError,restored.meter], ['12','30%','24/100',null,true]);
     } catch (error) { failures.push(`${subject}: ${error.message}`); continue; }
     await edit('k-total', '9');

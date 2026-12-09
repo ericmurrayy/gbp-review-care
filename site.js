@@ -230,10 +230,17 @@
         days === 0 ? '0 days (less than 1 day)' : days === 1 ? '1 day' : days + ' days';
       if (messages.length) {
         clearScore();
-        var feedback = '<li>Correct the marked counts to see your score.</li>' + messages.map(function (message) {
-          return '<li>' + esc(message) + '</li>';
-        }).join('');
-        if (tipList.innerHTML !== feedback) tipList.innerHTML = feedback;
+        messages.unshift('Correct the marked counts to see your score.');
+        if (tipList.children.length === messages.length && messages.every(function (message, i) {
+          return tipList.children[i].textContent === message;
+        })) return;
+        var feedback = document.createDocumentFragment();
+        messages.forEach(function (message) {
+          var item = document.createElement('li');
+          item.textContent = message;
+          feedback.appendChild(item);
+        });
+        tipList.replaceChildren(feedback);
         return;
       }
       meter.style.display = '';
