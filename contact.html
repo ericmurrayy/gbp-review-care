@@ -23,7 +23,10 @@
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
 <link rel="alternate" type="text/plain" href="llms.txt" title="LLM summary">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://ericmurrayy.github.io/gbp-review-care/"}, {"@type": "ListItem", "position": 2, "name": "Contact us", "item": "https://ericmurrayy.github.io/gbp-review-care/contact.html"}]}</script>
-<style>@media(max-width:1000px){.contact-grid>.form-card{order:-1}}</style>
+<style>
+@media(max-width:1000px){.contact-grid>.form-card{order:-1}}
+.required-text-error{margin:0;color:#9f2525}
+</style>
 </head>
 <body class="reviews">
 <a class="skip" href="#main">Skip to content</a>
@@ -55,7 +58,7 @@
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 <div class="field"><label for="contact-plan">I&rsquo;m interested in <span class="opt">(optional)</span></label><select id="contact-plan" name="plan" aria-describedby="contact-plan-rates"><option value="" selected>Choose a plan</option><option value="monthly">Monthly</option><option value="annual">Annual prepay</option><option value="question">Just a question</option></select><p id="contact-plan-rates" class="fine">GBP Review Care &mdash; monthly ($249/mo); GBP Review Care &mdash; annual prepay ($2,490/yr).</p></div>
 <div class="row2">
-<div class="field"><label for="contact-name">Your name <span class="fine">(required)</span></label><input id="contact-name" name="name" autocomplete="name" maxlength="100" required></div>
+<div class="field"><label for="contact-name">Your name <span class="fine">(required)</span></label><p id="contact-name-error" class="fine required-text-error" hidden></p><input id="contact-name" name="name" autocomplete="name" maxlength="100" aria-describedby="contact-name-error" required></div>
 <div class="field"><label for="contact-email">Business email <span class="fine">(required)</span></label><input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
 </div>
 <div class="row2">
@@ -68,13 +71,54 @@
 <div class="field"><label for="contact-trade">Trade <span class="opt">(optional)</span></label><select id="contact-trade" name="trade"><option value="" selected>Select your trade (optional)</option><option>Plumbing</option><option>HVAC / heating &amp; cooling</option><option>Electrical</option><option>Roofing</option><option>Garage doors</option><option>Landscaping / lawn care</option><option>Cleaning</option><option>Pest control</option><option>Painting</option><option>General contracting / remodeling</option><option>Other local service</option></select></div>
 </div>
 <p id="contact-message-privacy" class="fine">Please don&rsquo;t include passwords, payment details or customer records.</p>
-<div class="field"><label for="contact-message">Your question or message <span class="fine">(required)</span></label><textarea id="contact-message" aria-describedby="contact-message-privacy" name="message" rows="5" maxlength="2000" required placeholder="e.g. We have 40 reviews and haven't replied to most of them. Holiday hours are always out of date."></textarea></div>
+<div class="field"><label for="contact-message">Your question or message <span class="fine">(required)</span></label><p id="contact-message-error" class="fine required-text-error" hidden></p><textarea id="contact-message" aria-describedby="contact-message-privacy contact-message-error" name="message" rows="5" maxlength="2000" required placeholder="e.g. We have 40 reviews and haven't replied to most of them. Holiday hours are always out of date."></textarea></div>
 <p class="fine">FormSubmit processes inquiries from this form; see our <a href="privacy.html">privacy notice</a>.</p>
 <button class="btn lg" type="submit">Send my inquiry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
 </fieldset></form>
 </div>
 </div></section>
 <script>(function(){var p=new URLSearchParams(location.search).getAll("plan");if(p.length!==1||(p[0]!=="monthly"&&p[0]!=="annual"))return;var s=document.getElementById("contact-plan");s.value=p[0];})();</script>
+<script>
+(function () {
+  var form = document.getElementById('intake');
+  var fields = [
+    ['contact-name', 'Enter your name, not just spaces.'],
+    ['contact-message', 'Enter your question or message, not just spaces.']
+  ].map(function (config) {
+    var field = document.getElementById(config[0]);
+    var error = document.getElementById(config[0] + '-error');
+    function sync() {
+      // Native required still handles empty values. Test a copy, never trim the payload.
+      var blank = field.value !== '' && field.value.trim() === '';
+      field.setCustomValidity(blank ? config[1] : '');
+      if (!blank) {
+        field.removeAttribute('aria-invalid');
+        error.hidden = true;
+        error.textContent = '';
+      }
+      return blank;
+    }
+    field.addEventListener('input', sync);
+    field.addEventListener('change', sync);
+    field.addEventListener('invalid', function () {
+      if (!sync()) return;
+      field.setAttribute('aria-invalid', 'true');
+      error.textContent = config[1];
+      error.hidden = false;
+    });
+    sync();
+    return sync;
+  });
+  window.addEventListener('pageshow', function () { fields.forEach(function (sync) { sync(); }); });
+  form.addEventListener('submit', function (event) {
+    // Recheck values that may have been populated without an input event.
+    if (fields.map(function (sync) { return sync(); }).some(Boolean)) {
+      event.preventDefault();
+      form.reportValidity();
+    }
+  });
+})();
+</script>
 </main>
 <footer class="site-footer"><div class="shell">
 <div class="foot-grid">
