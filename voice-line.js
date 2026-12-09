@@ -27,8 +27,15 @@
     e.detail.config.clientTools = Object.assign(e.detail.config.clientTools || {}, {
       save_callback_request: function (p) {
         if (!p || p.callback_consent !== 'yes' || !p.phone) return 'Not saved: a phone number and a clear yes to the callback are required.';
-        try { send(p); return 'Saved. The request was sent to Eric.'; } catch (err) { return 'Not saved: ' + err; }
+        try { send(p); return 'Sent to Eric\'s inbox. A copy is also kept in this conversation record.'; } catch (err) { return 'Not saved: ' + err; }
       }
     });
+  });
+  // Contact form: a ticked callback box needs a phone number.
+  document.addEventListener('DOMContentLoaded', function () {
+    var box = document.querySelector('input[name="callback_consent"]'), phone = document.getElementById('contact-phone');
+    if (!box || !phone) return;
+    var sync = function () { phone.required = box.checked; };
+    box.addEventListener('change', sync); sync();
   });
 })();
