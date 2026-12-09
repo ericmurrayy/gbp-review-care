@@ -159,37 +159,65 @@
   if (chk) {
     var totalInput = $('k-total'), repliedInput = $('k-replied'), daysInput = $('k-days'), negInput = $('k-neg');
     var dependentRows = [repliedInput, daysInput, negInput].map(function (r) { return r.closest('.range'); });
-    var daysRow = daysInput.closest('.range');
+    var countInputs = [totalInput, repliedInput, negInput], daysRow = daysInput.closest('.range');
     var meterBar = $('r-bar'), meter = meterBar.parentElement, ge = $('r-grade'), tipList = $('r-tips');
+    function readCount(input, errors) {
+      var raw = input.value, count = Number(raw);
+      if (!raw) errors[input.id] = 'Enter a count.';
+      else if (/[^0-9]/.test(raw)) errors[input.id] = 'Use a whole number with digits only.';
+      else if (!Number.isSafeInteger(count)) errors[input.id] = 'This count is too large. Enter 9,007,199,254,740,991 or less using digits only.';
+      else return count;
+      return null;
+    }
+    function showCountErrors(errors) {
+      var messages = [];
+      countInputs.forEach(function (input) {
+        var message = errors[input.id] || '', note = $('error-' + input.id.slice(2));
+        if (note.textContent !== message) note.textContent = message;
+        if (message) {
+          input.setAttribute('aria-invalid', 'true');
+          messages.push(input.labels[0].textContent + ': ' + message);
+        } else input.removeAttribute('aria-invalid');
+      });
+      return messages;
+    }
+    function clearScore() {
+      ge.textContent = 'N/A'; ge.style.background = '#475569';
+      $('r-score').textContent = 'N/A'; $('r-rate').textContent = 'N/A';
+      meter.style.display = 'none'; meterBar.style.width = '';
+    }
     function grade() {
-      var total = +totalInput.value, noReviews = total === 0;
-      var replied = Math.min(+repliedInput.value, total), unanswered = total - replied;
-      var allAnswered = !noReviews && unanswered === 0;
-      $('o-total').textContent = total;
+      var errors = {}, total = readCount(totalInput, errors), noReviews = total === 0;
+      var replied = noReviews ? null : readCount(repliedInput, errors);
+      var neg = noReviews ? null : readCount(negInput, errors);
+      var unanswered = total > 0 && replied !== null ? total - replied : null;
+      var allAnswered = unanswered === 0;
+      if (unanswered !== null && unanswered < 0) {
+        errors[repliedInput.id] = 'Reviews with a reply cannot exceed total reviews.';
+      } else if (unanswered !== null && neg !== null && neg > unanswered) {
+        errors[negInput.id] = 'There ' + (unanswered === 1 ? 'is only 1 unanswered review.' : 'are only ' + unanswered + ' unanswered reviews.');
+      }
+      var messages = showCountErrors(errors);
       dependentRows.forEach(function (row) { row.hidden = noReviews || (row === daysRow && allAnswered); });
-      meter.style.display = noReviews ? 'none' : '';
       if (noReviews) {
-        ge.textContent = 'N/A'; ge.style.background = '#475569';
-        $('r-score').textContent = 'N/A'; $('r-rate').textContent = 'N/A';
-        meterBar.style.width = '';
+        clearScore();
         // A tip also signals readiness to the standalone checker's HTML-only fallback.
         tipList.innerHTML = '<li>No reviews to score. With zero total reviews, the grade, score and reply rate are not applicable.</li>' +
           '<li><a id="checker-zero-checklist-link" href="guide-google-business-profile-checklist.html" style="color:inherit;text-decoration:underline">Use the weekly checklist</a> to set a routine for checking new feedback. If your profile already has reviews, update the total to continue.</li>';
         return;
       }
-      var days = allAnswered ? 0 : +daysInput.value, neg = +negInput.value;
-      $('o-replied').textContent = replied;
+      var days = allAnswered ? 0 : +daysInput.value;
       $('o-days').textContent = allAnswered ? 'None' :
         days === 0 ? '0 days (less than 1 day)' : days === 1 ? '1 day' : days + ' days';
-      $('o-neg').textContent = neg;
-      if (neg > unanswered) {
-        // Impossible counts: more unanswered low-rated reviews than unanswered reviews. Keep the visitor's values, grade nothing.
-        ge.textContent = 'N/A'; ge.style.background = '#475569';
-        $('r-score').textContent = 'N/A'; $('r-rate').textContent = 'N/A';
-        meterBar.style.width = '';
-        tipList.innerHTML = '<li>' + esc('These counts cannot all be true: ' + neg + ' unanswered low-rated review' + (neg === 1 ? '' : 's') + ' but only ' + unanswered + ' unanswered review' + (unanswered === 1 ? '' : 's') + ' (' + total + ' total minus ' + replied + ' with a reply). Lower the unanswered low-rated count or the reviews with a reply to see a score.') + '</li>';
+      if (messages.length) {
+        clearScore();
+        var feedback = '<li>Correct the marked counts to see your score.</li>' + messages.map(function (message) {
+          return '<li>' + esc(message) + '</li>';
+        }).join('');
+        if (tipList.innerHTML !== feedback) tipList.innerHTML = feedback;
         return;
       }
+      meter.style.display = '';
       var rr = replied / total;
       var score = rr * 60 + (days === 0 ? 25 : days <= 2 ? 22 : days <= 7 ? 14 : days <= 30 ? 6 : 0) + (neg === 0 ? 15 : 0);
       score = Math.round(Math.max(0, Math.min(100, score)));
@@ -211,14 +239,7 @@
       tipList.innerHTML = tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
     }
     [totalInput, repliedInput, daysInput, negInput].forEach(function (r) {
-      r.addEventListener('input', function () {
-        // A zero max would clamp and erase the buyer's previous reply count.
-        if (r === totalInput && +totalInput.value > 0) {
-          repliedInput.max = totalInput.value;
-          fill(repliedInput);
-        }
-        grade();
-      });
+      r.addEventListener('input', grade);
     });
     grade();
   }
