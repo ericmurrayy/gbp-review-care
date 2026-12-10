@@ -1,6 +1,6 @@
-# GBP Review Care
+# OneMode Review Care
 
-> A done-for-you Google review reply and Google Business Profile upkeep service for local service businesses (plumbing, HVAC, electrical, roofing, garage door and more). A reply schedule for new service is not currently confirmed. You choose which routine replies we may post in the tone you approve. Manager access alone is not posting permission; you approve the exact draft before we post a sensitive or negative reply. Weekly profile upkeep (hours, holiday hours, services, description) and a monthly report. $249/month or $2,490/year. Monthly service can be cancelled anytime; annual cancellation requires 30-day written notice, with a pro-rata refund for unused full calendar months. Existing agreed refund rights remain unchanged. Operated by Trade Teardown (Eric Murray), 331 Boston Rd, Chelmsford, MA 01824, USA.
+> A done-for-you Google review reply and Google Business Profile upkeep service for local service businesses (plumbing, HVAC, electrical, roofing, garage door and more). A reply schedule for new service is not currently confirmed. You choose which routine replies we may post in the tone you approve. Manager access alone is not posting permission; you approve the exact draft before we post a sensitive or negative reply. Weekly profile upkeep (hours, holiday hours, services, description) and a monthly report. Included in OneMode Premium (https://murrayshq.com/onemode), $499/month, month-to-month. Existing agreed refund rights remain unchanged. Operated by Trade Teardown (Eric Murray), 331 Boston Rd, Chelmsford, MA 01824, USA.
 
 Key facts:
 - Works through revocable Google Business Profile Manager access; owner stays primary owner; no passwords.
@@ -65,4 +65,4 @@ Key facts:
 - [Google Business Profile suspended: how to appeal and what evidence helps](https://ericmurrayy.github.io/gbp-review-care/guide-google-business-profile-suspended.html): What Google says about suspended or disabled profiles, the evidence that can strengthen an appeal, how to submit it once, and what not to do.
 
 ## Related
-- [Trade Reception AI Website Receptionist](https://ericmurrayy.github.io/ai-website-receptionist/): Proposed website chat setup with owner-approved answers and callback planning, $299/month or $2,990/year
+- [OneMode Website Assistant](https://ericmurrayy.github.io/ai-website-receptionist/): Proposed website chat setup with owner-approved answers and callback planning, included in OneMode Pro ($299/month)

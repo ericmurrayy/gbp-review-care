@@ -140,7 +140,7 @@ test('Escape closes the mobile menu and returns visible focus to Menu', async (t
   await tabTo(page, panelLink(destinations[0]));
   await capture(page, 'reopened');
   await Promise.all([page.waitForURL(base + 'product.html'), page.keyboard.press('Enter')]);
-  assert.match(await page.title(), /GBP Review Care/);
+  assert.match(await page.title(), /OneMode Review Care/);
   assert.equal(await menuIsOpen(page), false, 'the destination opens with its own disclosure closed');
 });
 
