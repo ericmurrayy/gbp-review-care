@@ -122,6 +122,7 @@ try {
     if (!screenshots) return;
     await evaluate(`document.activeElement.blur(); window.scrollTo({top:0,behavior:'instant'}); true`);
     await frame();
+    await evaluate("Promise.all(document.getElementById('r-bar').getAnimations().map(a => a.finished)).then(() => true)");
     const clip = await evaluate(`(() => {
       const r = document.getElementById('check').getBoundingClientRect();
       return {x:0,y:Math.floor(r.top+scrollY)-8,width:innerWidth,height:Math.ceil(r.height)+16,scale:1};
@@ -142,7 +143,7 @@ try {
     for (let i = 0; i < 50 && !(await isReady()); i++) await pause(50);
     assert(await isReady(), `Document not ready: ${subject}`);
     await evaluate('document.fonts.ready.then(() => true)');
-    const scriptUrl = `${origin}/site.js?v=${cachedHtml ? 'checker-display-1' : 'checker-comma-counts-2'}`;
+    const scriptUrl = `${origin}/site.js?v=${cachedHtml ? 'checker-display-1' : 'checker-all-answered-1'}`;
     assert(responses.slice(responseStart).includes(scriptUrl), 'real checker script loaded');
     assert.deepEqual(errors.slice(errorStart).map(error => error.exception?.description || error.text), [], `${subject}: checker initialization`);
     const countLabels = () => evaluate(`['total','replied','neg'].map(id => document.getElementById('o-' + id).textContent)`);
@@ -204,6 +205,15 @@ try {
     assert.equal(await evaluate("document.getElementById('checker-zero-checklist-link').getAttribute('href')"), 'guide-google-business-profile-checklist.html');
     await edit('k-total', '9');
     assert.deepEqual(await read(), corrected);
+    // An old unanswered count must not block the result when every review has a reply.
+    await edit('k-replied', '9');
+    const allAnswered = await read();
+    if (width === 320) await snap(file, cachedHtml ? 'cached-all-answered' : 'all-answered');
+    assert.deepEqual([allAnswered.rate, allAnswered.score, allAnswered.hidden],
+      ['100%', '100/100', [false, true, true]], `${subject}: all reviews answered`);
+    await edit('k-replied', '5');
+    assert.deepEqual(await read(), corrected, `${subject}: restore the previous unanswered inputs and result`);
+    assert.equal(await evaluate("document.getElementById('k-neg').value"), '2');
     if (cachedHtml) {
       await edit('k-total', '50');
       await edit('k-replied', '45');
