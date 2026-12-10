@@ -6,8 +6,8 @@ import { runInNewContext } from 'node:vm';
 const source = readFileSync(new URL('../../voice-line.js', import.meta.url), 'utf8');
 const request = { name: 'Fictional Tester', phone: '202-555-0117', callback_consent: 'yes' };
 
-// Register and run the real client tool; the DOM double cannot send anything.
-function setup({ submitThrows = false } = {}) {
+// Exercise the real callback handler without enabling the widget or contacting any service.
+function setup({ submitThrows = false, defaultOnly = false } = {}) {
   const listeners = new Map();
   const attempts = [];
   const timers = [];
@@ -24,14 +24,23 @@ function setup({ submitThrows = false } = {}) {
       return node;
     },
   };
-  runInNewContext(source, {
+  const config = {};
+  const script = defaultOnly ? source : source.replace(/\}\)\(\);\s*$/, 'attachCallbackTool(callbackEvent);\n})();');
+  runInNewContext(script, {
     document, location: { host: 'fixture.invalid', pathname: '/contact.html' },
     setTimeout: callback => timers.push(callback),
+    callbackEvent: { detail: { config } },
   }, { filename: 'voice-line.js' });
-  const config = {};
-  listeners.get('elevenlabs-convai:call')({ detail: { config } });
+  if (defaultOnly) {
+    listeners.get('elevenlabs-convai:call')?.({ detail: { config } });
+    return config;
+  }
   return { save: config.clientTools.save_callback_request, attempts, timers };
 }
+
+test('the paused voice flag leaves the callback tool unregistered', () => {
+  assert.equal(setup({ defaultOnly: true }).clientTools, undefined);
+});
 
 test('declining callback consent prevents a submission attempt', () => {
   const { save, attempts } = setup();
