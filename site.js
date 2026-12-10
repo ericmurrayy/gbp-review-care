@@ -144,6 +144,7 @@
     var sampleButton = $('g-sample'), sampleConfirm = $('g-sample-confirm');
     var sampleName = $('g-name'), sampleText = $('g-text');
     var seededName = '', seededText = '';
+    var sampleIndex = -1;
     [sampleName, sampleText].forEach(function (field) {
       field.addEventListener('input', function () { sampleEdited = true; });
     });
@@ -154,7 +155,9 @@
         [1, 'Chris', 'Called three times, nobody ever called back. Rude when I finally got through.'],
         [4, 'Priya', 'Good work and fair price, just took a while to get on the schedule.']
       ];
-      var x = samples[Math.floor(Math.random() * samples.length)];
+      // Start anywhere, then show every example before repeating.
+      sampleIndex = sampleIndex === -1 ? Math.floor(Math.random() * samples.length) : (sampleIndex + 1) % samples.length;
+      var x = samples[sampleIndex];
       stars = x[0]; sampleName.value = seededName = x[1]; sampleText.value = seededText = x[2];
       sampleEdited = false;
       paint(); build();
