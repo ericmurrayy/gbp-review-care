@@ -57,9 +57,9 @@ try {
     assert.fail(`Page not ready: ${name}`);
   };
   const go=async name=>{await rpc('Page.navigate',{url:base+name});await ready(name);};
-  const press=async key=>{
+  const press=async (key,modifiers=0)=>{
     const [code,windowsVirtualKeyCode]={Tab:['Tab',9],Enter:['Enter',13],' ':['Space',32]}[key];
-    for(const type of ['keyDown','keyUp']) await rpc('Input.dispatchKeyEvent',{type,key,code,windowsVirtualKeyCode});
+    for(const type of ['keyDown','keyUp']) await rpc('Input.dispatchKeyEvent',{type,key,code,windowsVirtualKeyCode,modifiers});
   };
   const focused=selector=>run(`document.activeElement.matches(${JSON.stringify(selector)})`);
   const tabTo=async selector=>{
@@ -74,9 +74,16 @@ try {
     await writeFile(join(out,name),Buffer.from(data,'base64'));
   };
   const viewport=width=>rpc('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<=600});
+  const skipLink='a[href="#main"]';
   const returnLink='a[href="guides.html"]';
   const printButton='header button';
   const visible=selector=>run(`[...document.querySelectorAll(${JSON.stringify(selector)})].filter(e=>e.getClientRects().length).length`);
+  const skipIsHit=()=>run(`(() => {
+    const link=document.querySelector(${JSON.stringify(skipLink)});
+    if(!link) return false;
+    const rect=link.getBoundingClientRect();
+    return link.contains(document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2));
+  })()`);
   const layout=async width=>{
     const value=await run(`(() => {
       const link=document.activeElement, print=document.querySelector('header button');
@@ -84,10 +91,10 @@ try {
       const range=document.createRange(); range.selectNodeContents(link);
       const css=getComputedStyle(link), box=document.documentElement;
       return {viewport:innerWidth, content:box.clientWidth, scrollWidth:box.scrollWidth,
-        readingWidth:Math.round(link.closest('header').getBoundingClientRect().width),
+        readingWidth:Math.round(print.closest('header').getBoundingClientRect().width),
         hit:link.contains(document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2)),
         targetHeight:rect.height, targetWidth:rect.width,
-        nonoverlap:rect.left>=button.right || rect.top>=button.bottom,
+        nonoverlap:rect.left>=button.right || rect.top>=button.bottom || rect.bottom<=button.top,
         textFits:[...range.getClientRects()].every(r=>r.left>=0 && r.right<=box.clientWidth && r.left>=rect.left-1 && r.right<=rect.right+1),
         focusVisible:link.matches(':focus-visible'), outline:css.outlineWidth,
         ringFits:rect.left>=6 && rect.top>=6 && rect.right+6<=box.clientWidth && rect.bottom+6<=innerHeight};
@@ -95,7 +102,7 @@ try {
     assert.equal(value.viewport,width);
     assert.equal(value.scrollWidth,value.content,'Worksheet must not overflow horizontally');
     assert(value.hit && value.nonoverlap && value.textFits,`Worksheet actions overlap or clip at ${width}px`);
-    assert(value.targetWidth>=24 && value.targetHeight>=24,`Return link has a small hit box at ${width}px`);
+    assert(value.targetWidth>=24 && value.targetHeight>=24,`Focused link has a small hit box at ${width}px`);
     assert(value.focusVisible && value.outline==='3px' && value.ringFits,`Focus ring missing or clipped at ${width}px`);
     return value;
   };
@@ -103,17 +110,36 @@ try {
   await rpc('Page.enable'); await rpc('Network.enable');
   await rpc('Network.setBlockedURLs',{urls:['https://*','ws://*','wss://*']});
   await media('screen');
-  for(const width of [390,1280]) {
+  for(const width of [390,1200]) {
     await viewport(width);
     await go('guides.html');
+    await press('Tab');
+    assert(await focused(skipLink),'Guides should start with Skip to content');
+    await press('Enter');
+    assert(await focused('main#main'),'Guides skip link should focus main');
     await tabTo('a[href="review-reply-worksheet.html"]');
     await press('Enter');
     await ready('review-reply-worksheet.html');
     assert.equal(await visible('.line'),4);
     assert.equal(await visible(returnLink),1,'Worksheet should offer one visible return link to Guides');
     assert.equal(await run(`document.querySelector(${JSON.stringify(returnLink)}).innerText.trim()`),'Back to Guides');
+    assert.equal(await skipIsHit(),false,'Unfocused skip link should not cover the banner');
     await press('Tab');
-    assert(await focused(printButton),'Print should remain the first keyboard stop');
+    assert(await focused(skipLink),`Worksheet first Tab should reach Skip to content at ${width}px, not ${await run('document.activeElement.textContent.trim()')}`);
+    assert.equal(await run('document.activeElement.textContent.trim()'),'Skip to content');
+    await layout(width);
+    if(width===390) await snapshot('worksheet-skip-390.png');
+    for(const href of ['https://murrayshq.com/onemode','https://hq-try.ericmurrayy.workers.dev/try']) {
+      await press('Tab');
+      assert(await focused(`.om-band a[href="${href}"]`),'Banner links should still be keyboard reachable');
+    }
+    await press('Tab',8); await press('Tab',8); // Shift+Tab back through both banner links.
+    assert(await focused(skipLink));
+    await press('Enter');
+    await ready('review-reply-worksheet.html#main');
+    assert(await focused('main#main'),'Worksheet skip link should focus main, not just scroll');
+    await press('Tab');
+    assert(await focused(printButton),'The next Tab after skipping the banner should reach Print');
     // Check the button still invokes Print without opening an OS dialog.
     await run('window.print = () => { window.printInvoked = true; }');
     await press(' ');
@@ -122,34 +148,48 @@ try {
     assert(await focused(returnLink),'The next Tab after Print should reach Guides');
     const reading=await layout(width);
     await snapshot(`worksheet-${width}.png`);
-    if(width===1280) {
-      await media('print');
-      assert.equal(await visible(returnLink),0,'Return link is screen-only');
-      assert.equal(await visible(printButton),0,'Print button stays hidden on paper');
-      assert.equal(await visible('.line'),4,'Four writing lines remain on paper');
-      const {data}=await rpc('Page.printToPDF',{paperWidth:8.5,paperHeight:11,displayHeaderFooter:false,
-        marginTop:.25,marginBottom:.25,marginLeft:.25,marginRight:.25});
-      await writeFile(join(out,'worksheet-letter.pdf'),Buffer.from(data,'base64'));
-      await media('screen');
-      await tabTo(returnLink);
-    }
     await press('Enter');
     await ready('guides.html');
-    console.log(`PASS: native round trip at ${width}px (worksheet header ${reading.readingWidth}px); Print still invokes window.print().`);
+    console.log(`PASS: native Guides → worksheet → Skip to content → Print → Back to Guides at ${width}px (worksheet header ${reading.readingWidth}px); both banner links remain tabbable.`);
   }
+  await go('review-reply-worksheet.html');
+  await press('Tab');
+  assert(await focused(skipLink));
+  await media('print');
+  assert.equal(await visible(skipLink),0,'Skip to content is screen-only even if focused');
+  assert.equal(await visible(returnLink),0,'Return link is screen-only');
+  assert.equal(await visible(printButton),0,'Print button stays hidden on paper');
+  assert.equal(await visible('.line'),4,'Four writing lines remain on paper');
+  const {data}=await rpc('Page.printToPDF',{paperWidth:8.5,paperHeight:11,displayHeaderFooter:false,
+    marginTop:.25,marginBottom:.25,marginLeft:.25,marginRight:.25});
+  await writeFile(join(out,'worksheet-letter.pdf'),Buffer.from(data,'base64'));
+  await media('screen');
   for(const width of [320,600,601]) {
     await viewport(width);
     await go('review-reply-worksheet.html');
+    await press('Tab');
+    assert(await focused(skipLink));
+    await layout(width);
     await tabTo(returnLink);
     await layout(width);
     await run(`(() => {
       const style=document.createElement('style');
-      style.textContent='.sheet * {line-height:1.5!important; letter-spacing:.12em!important; word-spacing:.16em!important} .sheet p {margin-block-end:2em!important}';
+      style.textContent='.skip, .sheet * {line-height:1.5!important; letter-spacing:.12em!important; word-spacing:.16em!important} .sheet p {margin-block-end:2em!important}';
       document.head.append(style);
     })()`);
     const spaced=await layout(width);
     if(width===320) await snapshot('worksheet-320-reader-spacing.png');
-    console.log(`PASS: actions fit at ${width}px (worksheet header ${spaced.readingWidth}px), including with reader spacing.`);
+    for(let i=0;i<4;i++) await press('Tab',8);
+    assert(await focused(skipLink),'Reverse Tab from the actions should reach the skip link');
+    assert(await run(`(() => {
+      const link=getComputedStyle(document.activeElement), paragraph=getComputedStyle(document.querySelector('.sheet p'));
+      const font=parseFloat(link.fontSize), near=(value,expected)=>Math.abs(parseFloat(value)-expected)<.01;
+      return near(link.lineHeight,font*1.5) && near(link.letterSpacing,font*.12) && near(link.wordSpacing,font*.16)
+        && near(paragraph.marginBlockEnd,parseFloat(paragraph.fontSize)*2);
+    })()`),'Reader spacing should apply to the skip link and worksheet');
+    await layout(width);
+    if(width===320) await snapshot('worksheet-skip-320-reader-spacing.png');
+    console.log(`PASS: skip link and actions fit at ${width}px (document ${spaced.content}px, worksheet header ${spaced.readingWidth}px), including with reader spacing.`);
   }
 } finally {
   child.kill(); await end; server.close(); await rm(profile,{recursive:true,force:true,maxRetries:5,retryDelay:100});
