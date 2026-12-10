@@ -142,8 +142,8 @@ try {
     for (let i = 0; i < 50 && !(await isReady()); i++) await pause(50);
     assert(await isReady(), `Document not ready: ${subject}`);
     await evaluate('document.fonts.ready.then(() => true)');
-    const scriptUrl = `${origin}/site.js?v=${cachedHtml ? 'checker-display-1' : ''}`;
-    assert(responses.slice(responseStart).some(url => url.startsWith(scriptUrl)), 'real checker script loaded');
+    const scriptUrl = `${origin}/site.js?v=${cachedHtml ? 'checker-display-1' : 'checker-comma-counts-2'}`;
+    assert(responses.slice(responseStart).includes(scriptUrl), 'real checker script loaded');
     assert.deepEqual(errors.slice(errorStart).map(error => error.exception?.description || error.text), [], `${subject}: checker initialization`);
     const countLabels = () => evaluate(`['total','replied','neg'].map(id => document.getElementById('o-' + id).textContent)`);
     const initial = await read();
@@ -233,7 +233,54 @@ try {
         [unformatted.rate,unformatted.score,null,true], 'pasted comma-grouped counts must score like plain digits');
     } catch (error) { failures.push(`${subject}: ${error.message}`); continue; }
     await layout(width);
-    if (width === 320) await snap(file, 'comma-counts');
+    const counts = [
+      {field: 'total', plain: '2500', grouped: '2,500'},
+      {field: 'replied', plain: '1200', grouped: '1,200'},
+      {field: 'neg', plain: '1000', grouped: '1,000'},
+    ];
+    const result = ({rate, score, grade, tips, meter, hidden}) => ({rate, score, grade, tips, meter, hidden});
+    assert.deepEqual([formatted.rate, formatted.score], ['48%', '35/100']);
+    const invalid = field => evaluate(`document.getElementById('k-${field}').getAttribute('aria-invalid')`);
+    try {
+      for (const format of ['plain', 'grouped']) {
+        for (const count of counts) await edit(`k-${count.field}`, `  ${count[format]}\u00a0`);
+        assert.deepEqual(result(await read()), result(formatted), `padded ${format} counts must score like unpadded counts`);
+        for (const {field} of counts) assert.equal(await invalid(field), null, `valid padded ${field}`);
+      }
+    } catch (error) { failures.push(`${subject}: ${error.message}`); continue; }
+    await layout(width);
+    if (width === 320) await snap(file, 'padded-counts');
+    for (const {field, grouped} of counts) {
+      for (const [value, message] of [
+        ['', 'Enter a count.'], ['  \u00a0', 'Enter a count.'],
+        ...['1 200', '1\u00a0200', '1, 200', '12,00', '+1200', '1e3'].map(text => [`  ${text}\u00a0`, 'Use a whole number']),
+        ['  9,007,199,254,740,992\u00a0', 'This count is too large.'],
+      ]) {
+        await edit(`k-${field}`, value);
+        const correction = await read();
+        assert.deepEqual([correction.rate, correction.score, correction.meter, await invalid(field)],
+          ['N/A', 'N/A', false, 'true'], `${field} must reject ${JSON.stringify(value)}`);
+        assert(correction.tips.includes(message), `${field}: expected ${message}`);
+      }
+      await edit(`k-${field}`, `  ${grouped}\u00a0`);
+      assert.deepEqual(result(await read()), result(formatted), `correcting ${field} restores score`);
+      assert.equal(await invalid(field), null);
+    }
+    await edit('k-total', '  9,007,199,254,740,991\u00a0');
+    assert.equal(await invalid('total'), null, 'accept the maximum safe integer');
+    assert.equal((await read()).rate, '<1%');
+    await edit('k-total', '  2,500\u00a0');
+    await edit('k-replied', '  2,501\u00a0');
+    const replyConflict = await read();
+    assert.deepEqual([replyConflict.score, replyConflict.replyError], ['N/A', 'true']);
+    assert.match(replyConflict.replyDescription, /cannot exceed total/i);
+    await edit('k-replied', '  1,200\u00a0');
+    await edit('k-neg', '  1,301\u00a0');
+    const negConflict = await read();
+    assert.deepEqual([negConflict.score, await invalid('neg')], ['N/A', 'true']);
+    assert.match(negConflict.tips, /only 1300 unanswered reviews/);
+    await edit('k-neg', '  1,000\u00a0');
+    assert.deepEqual(result(await read()), result(formatted), 'score returns after fixing padded count conflicts');
     for (const value of ['1,20', '12,00', '1,,200', '-1,200', '9,007,199,254,740,992']) {
       await edit('k-replied', value);
       const malformed = await read();
@@ -250,7 +297,7 @@ try {
     assert.equal(lowRatedConflict.score, 'N/A');
     assert.match(lowRatedConflict.tips, /only 25 unanswered reviews/);
     assert.deepEqual(await evaluate('[localStorage.length,sessionStorage.length]'), [0,0]);
-    console.log(`${subject}: explicit reply correction, zero and recovery, exact counts, layout PASS`);
+    console.log(`${subject}: padded plain and grouped counts → 48% / 35/100; invalid counts, bounds, recovery and layout PASS`);
   }
   assert(responses.every(url => url.startsWith(`${origin}/`)), 'external browser response');
   assert(requests.every(method => method === 'GET'), 'non-GET browser request');

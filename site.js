@@ -206,7 +206,7 @@
       return { input: input, note: note, output: $('o-' + suffix) };
     });
     function readCount(input, errors) {
-      var raw = input.value;
+      var raw = input.value.trim();
       if (!raw) errors[input.id] = 'Enter a count.';
       else if (!/^(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)$/.test(raw)) {
         errors[input.id] = 'Use a whole number like 1200 or 1,200.';
