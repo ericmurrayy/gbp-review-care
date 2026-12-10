@@ -48,12 +48,12 @@
 <section class="page-hero"><div class="shell"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> &rsaquo; <span>Review score checker</span></nav><p class="eyebrow">Free tool</p><h1>Google review reply score checker</h1>
 <p class="intro">Use your review counts to get practical ideas for handling Google reviews. The score is illustrative, not a Google score or a measure of ranking. Your answers are scored in your browser. This page uses the site visit counter described in <a href="privacy.html">our privacy notice</a>.</p></div></section>
 <section class="section" id="checker"><div class="shell">
-<div class="section-head"><p class="eyebrow">Free tool</p><h2>Check your review reply routine</h2><p class="lede">Replace the example values with counts from your Google Business Profile. Use whole numbers like 1200 or 1,200. The age slider goes up to 90 days; for longer waits, use the <a href="guide-google-business-profile-checklist.html">weekly checklist</a> instead of rounding the age down.</p></div>
+<div class="section-head"><p class="eyebrow">Free tool</p><h2>Check your review reply routine</h2><p class="lede">Replace the example values with counts from your Google Business Profile. Use whole numbers like 1200 or 1,200.</p></div>
 <div class="tool" id="check">
 <div class="tool-in">
 <div class="range"><div class="range-top"><label for="k-total">Total Google reviews</label></div><input type="text" id="k-total" inputmode="numeric" autocomplete="off" spellcheck="false" value="40" aria-describedby="hint-total"><small id="hint-total">Shown under your business name on Google. <strong id="error-total"></strong></small></div>
 <div class="range"><div class="range-top"><label for="k-replied">Reviews with an owner reply</label></div><input type="text" id="k-replied" inputmode="numeric" autocomplete="off" spellcheck="false" value="12" aria-describedby="hint-replied"><small id="hint-replied">Scroll your reviews and count the ones with &ldquo;Response from the owner&rdquo;. <strong id="error-replied"></strong></small></div>
-<div class="range"><div class="range-top"><label for="k-days">Days your oldest unanswered recent review has waited</label><output id="o-days"></output></div><input type="range" id="k-days" min="0" max="90" step="1" value="14" aria-describedby="hint-days"><small id="hint-days">Use 0 if your oldest unanswered review arrived today (less than 1 day ago).</small></div>
+<div class="range"><div class="range-top"><label for="k-days">Days your oldest unanswered review has waited</label><output id="o-days"></output></div><input type="range" id="k-days" min="0" max="90" step="1" value="14" data-open-ended aria-describedby="hint-days"><small id="hint-days">Use 0 for less than 1 day. Use the last stop for 90 days or more.</small></div>
 <div class="range"><div class="range-top"><label for="k-neg">Unanswered reviews of 3 stars or less</label></div><input type="text" id="k-neg" inputmode="numeric" autocomplete="off" spellcheck="false" value="2" aria-describedby="hint-neg"><small id="hint-neg">A low rating is a reason to look closer, not an instruction to reply. <strong id="error-neg"></strong></small></div>
 </div>
 <div class="tool-out" aria-live="polite">
@@ -66,7 +66,7 @@
 </div></section>
 <section class="section soft"><div class="shell narrow"><div class="article">
 <h2>How the score works</h2>
-<p class="answer">This tool awards up to 60 points for reply rate, up to 25 based on how long the oldest unanswered recent review has waited, and 15 when you enter no unanswered reviews of 3 stars or less.</p>
+<p class="answer">This tool awards up to 60 points for reply rate, up to 25 based on how long the oldest unanswered review has waited, and 15 when you enter no unanswered reviews of 3 stars or less.</p>
 <p>Those weights are this tool&rsquo;s choices, not Google&rsquo;s. The score does not measure reply quality or tell you whether a particular review needs a response.</p>
 <h2>How to decide what to do next</h2>
 <ol><li>Review low-rated or sensitive feedback first. Check the facts before choosing a public reply or private follow-up; leave out private details. Use our <a href="guide-reply-to-negative-google-reviews.html">negative review guide</a>.</li><li>Check older reviews for unresolved issues or a chance to give a useful answer; not every review needs a public thank-you. If you decide a reply would help, see these <a href="guide-google-review-reply-examples.html">illustrative reply examples</a> and adapt them to verified facts.</li><li>Set a review-checking routine your team can keep. Our <a href="guide-google-business-profile-checklist.html">weekly checklist</a> helps.</li></ol>
@@ -86,7 +86,7 @@
 <div class="foot-bottom"><span>&copy; 2026 Trade Teardown — Eric Murray. All rights reserved. Photos: <a href="https://unsplash.com/license">Unsplash License</a>.</span><span>Monthly or annual &middot; Cancellation terms &middot; No setup until you approve</span></div>
 </div></footer>
 <a class="btn sticky-cta" href="contact.html">Ask about review care <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-<script src="site.js?v=checker-score-ceiling-1" defer></script>
+<script src="site.js?v=checker-wait-1" defer></script>
 <script>(function(){try{var r=document.referrer?new URL(document.referrer).host:'';new Image().src='https://hermes.murrayshq.com/hit?s=gbp-review-care&p='+encodeURIComponent(location.pathname)+'&r='+encodeURIComponent(r)}catch(e){}})();</script>
 <!-- voice-line: Lauren AI voice assistant (ElevenLabs) -->
 <style>@media (max-width:760px){.sticky-cta.show,.sticky-cta:focus{right:84px}}</style>

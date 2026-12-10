@@ -143,13 +143,26 @@ try {
     for (let i = 0; i < 50 && !(await isReady()); i++) await pause(50);
     assert(await isReady(), `Document not ready: ${subject}`);
     await evaluate('document.fonts.ready.then(() => true)');
-    const scriptUrl = `${origin}/site.js?v=${cachedHtml ? 'checker-display-1' : 'checker-score-ceiling-1'}`;
+    const scriptUrl = `${origin}/site.js?v=${cachedHtml ? 'checker-display-1' : 'checker-wait-1'}`;
     assert(responses.slice(responseStart).includes(scriptUrl), 'real checker script loaded');
     assert.deepEqual(errors.slice(errorStart).map(error => error.exception?.description || error.text), [], `${subject}: checker initialization`);
     const countLabels = () => evaluate(`['total','replied','neg'].map(id => document.getElementById('o-' + id).textContent)`);
     const initial = await read();
     assert.deepEqual([initial.total,initial.replied,initial.rate,initial.score], ['40','12','30%','24/100']);
     if (cachedHtml) assert.deepEqual(await countLabels(), ['40','12','2']);
+    const ageLabels = () => evaluate(`['o-days','k-days'].map((id, i) => {
+      const el = document.getElementById(id);
+      return i ? el.getAttribute('aria-valuetext') : el.textContent;
+    })`);
+    await evaluate(`document.getElementById('k-days').focus()`);
+    await key('End',35);
+    const finalAge = cachedHtml ? '90 days' : '90 days or more';
+    assert.deepEqual(await ageLabels(), [finalAge,finalAge], `${subject}: final age stop`);
+    const finalAgeScore = (await read()).score;
+    await key('ArrowLeft',37);
+    assert.deepEqual(await ageLabels(), ['89 days','89 days'], `${subject}: previous age stop`);
+    assert.equal((await read()).score, finalAgeScore);
+    await edit('k-days','14');
     // Observe HTML writes only while native edits render the correction state.
     await evaluate(`(() => {
       const list = document.getElementById('r-tips');
