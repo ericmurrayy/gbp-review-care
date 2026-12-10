@@ -407,6 +407,11 @@ input[type=range]{-webkit-appearance:none;appearance:none;padding:0;border:0;hei
 input[type=range]:focus{box-shadow:none}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--brand);box-shadow:var(--shadow);cursor:pointer}
 input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--brand);cursor:pointer}
+/* Forced colors remove the gradient, so give the age slider a system-color rail. */
+@media (forced-colors: active){
+  #k-days{border:2px solid CanvasText}
+  #k-days:focus-visible{outline:2px solid CanvasText;outline-offset:4px}
+}
 .grade{display:inline-grid;place-items:center;width:84px;height:84px;border-radius:50%;font-size:2.4rem;font-weight:800;color:#fff;background:var(--brand-2);margin-bottom:12px;transition:background .3s}
 .meter{height:10px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden;margin:6px 0 4px}
 .meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--brand-2));transition:width .6s cubic-bezier(.2,.7,.2,1)}
