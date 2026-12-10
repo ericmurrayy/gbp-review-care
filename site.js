@@ -277,7 +277,8 @@
       meter.style.display = '';
       var rr = replied / total;
       var score = rr * 60 + (days === 0 ? 25 : days <= 2 ? 22 : days <= 7 ? 14 : days <= 30 ? 6 : 0) + (neg === 0 ? 15 : 0);
-      score = Math.round(Math.max(0, Math.min(100, score)));
+      // Rounding must not show a perfect score while a review is still unanswered.
+      score = Math.min(allAnswered ? 100 : 99, Math.round(Math.max(0, score)));
       var g = score >= 90 ? 'A' : score >= 75 ? 'B' : score >= 60 ? 'C' : score >= 40 ? 'D' : 'F';
       var col = { A: '#16a34a', B: '#65a30d', C: '#d97706', D: '#ea580c', F: '#dc2626' }[g];
       ge.textContent = g; ge.style.background = col;
