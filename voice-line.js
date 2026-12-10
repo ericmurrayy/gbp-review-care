@@ -2,16 +2,8 @@
    same FormSubmit inbox as the contact form (hidden form posted into a hidden iframe,
    so the conversation keeps going). The assistant only calls this after a clear yes. */
 (function () {
-  // Assistant paused: ElevenLabs credits are used up. Set VOICE_ON to true when credits return.
+  // Paused: served HTML must not initialize or fetch the voice assistant.
   var VOICE_ON = false;
-  if (!VOICE_ON) {
-    var hideCss = document.createElement('style');
-    hideCss.textContent = 'elevenlabs-convai,.vl-hint{display:none!important}';
-    document.head.appendChild(hideCss);
-    document.addEventListener('DOMContentLoaded', function () {
-      var w = document.querySelector('elevenlabs-convai'); if (w) w.remove();
-    });
-  }
 
   var ALIAS = 'e7f1c9f251ae96aecbb64f4760bb6290';
   function send(p) {
@@ -34,14 +26,31 @@
     document.body.appendChild(form); form.submit();
     setTimeout(function () { form.remove(); f.remove(); }, 60000);
   }
-  document.addEventListener('elevenlabs-convai:call', function (e) {
+  function attachCallbackTool(e) {
     e.detail.config.clientTools = Object.assign(e.detail.config.clientTools || {}, {
       save_callback_request: function (p) {
         if (!p || p.callback_consent !== 'yes' || !p.phone) return 'Not saved: a phone number and a clear yes to the callback are required.';
         try { send(p); return "I tried to send your callback request, but I can't confirm it was received."; } catch (err) { return 'Not saved: ' + err; }
       }
     });
-  });
+  }
+  if (VOICE_ON) {
+    document.addEventListener('elevenlabs-convai:call', attachCallbackTool);
+
+    var clearance = document.createElement('style');
+    clearance.textContent = '@media (max-width:760px){.sticky-cta.show,.sticky-cta:focus{right:84px}}';
+    document.head.appendChild(clearance);
+
+    var widget = document.createElement('elevenlabs-convai');
+    widget.setAttribute('agent-id', 'agent_0001m9dec6c2fbb9p34qcwrhm9e6');
+    widget.setAttribute('dynamic-variables', '{"site": "GBP Review Care site"}');
+    document.body.appendChild(widget);
+
+    var embed = document.createElement('script');
+    embed.async = true;
+    embed.src = 'https://unpkg.com/@elevenlabs/convai-widget-embed@0.31.1';
+    document.body.appendChild(embed);
+  }
   // Contact form only: require a callback number without rewriting what was typed.
   document.addEventListener('DOMContentLoaded', function () {
     var form = document.getElementById('intake');
