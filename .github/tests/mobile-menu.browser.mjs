@@ -71,7 +71,7 @@ async function tabTo(page, selector, key = 'Tab') {
 }
 
 async function reachSummary(page) {
-  for (const selector of ['.skip', brand, summary]) await tabTo(page, selector);
+  for (const selector of ['.skip', '.om-band a:nth-of-type(1)', '.om-band a:nth-of-type(2)', brand, summary]) await tabTo(page, selector);
 }
 
 async function capture(page, name) {
@@ -166,7 +166,7 @@ test('touch keeps the native summary toggle and Industries fragment link', async
 test('desktop keeps the primary navigation in the native tab order', async (t) => {
   const page = await fixture(t, { width: 1200 });
   assert.equal(await page.locator(summary).isVisible(), false);
-  for (const selector of ['.skip', brand, ...destinations.map((href) => `.nav a[href="${href}"]`), breadcrumb]) {
+  for (const selector of ['.skip', '.om-band a:nth-of-type(1)', '.om-band a:nth-of-type(2)', brand, ...destinations.map((href) => `.nav a[href="${href}"]`), breadcrumb]) {
     await tabTo(page, selector);
   }
   assert.ok((await focusState(page, breadcrumb)).hit);
