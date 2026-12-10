@@ -27,6 +27,20 @@
     }).observe(hero);
   }
 
+  /* Let native focus traversal continue without leaving the panel over the next link. */
+  document.querySelectorAll('details.mnav').forEach(function (menu) {
+    menu.addEventListener('focusout', function (event) {
+      if (menu.open && event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
+    });
+    menu.addEventListener('keydown', function (event) {
+      if (!menu.open || event.key !== 'Escape') return;
+      event.preventDefault();
+      // Move focus before closing so the focused link is not hidden first.
+      menu.querySelector('summary').focus({ focusVisible: true });
+      menu.open = false;
+    });
+  });
+
   /* Close mobile menu after tapping a link */
   document.querySelectorAll('.mnav .panel a').forEach(function (a) {
     a.addEventListener('click', function () { var d = a.closest('details'); if (d) d.open = false; });
