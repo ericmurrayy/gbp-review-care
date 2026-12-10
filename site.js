@@ -60,7 +60,7 @@
     var sp = $('g-stars'), sampleEdited = false;
     for (var s = 1; s <= 5; s++) {
       (function (n) {
-        var b = document.createElement('button'); b.type = 'button'; b.innerHTML = '&#9733;'; b.setAttribute('aria-label', n + ' star' + (n > 1 ? 's' : ''));
+        var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', n + ' star' + (n > 1 ? 's' : ''));
         b.addEventListener('click', function () {
           if (stars !== n) sampleEdited = true;
           stars = n; paint(); build();
@@ -70,7 +70,9 @@
     var toneButtons = document.querySelectorAll('#g-tone button');
     function paint() {
       Array.prototype.forEach.call(sp.children, function (b, i) {
-        b.classList.toggle('on', i < stars);
+        var filled = i < stars;
+        b.textContent = filled ? '★' : '☆';
+        b.classList.toggle('on', filled);
         b.setAttribute('aria-pressed', i + 1 === stars);
       });
       toneButtons.forEach(function (b) {
