@@ -257,8 +257,11 @@
         return;
       }
       var days = allAnswered ? 0 : +daysInput.value;
-      $('o-days').textContent = allAnswered ? 'None' :
+      var daysText = allAnswered ? 'None' :
+        daysInput.hasAttribute('data-open-ended') && days === Number(daysInput.max) ? days + ' days or more' :
         days === 0 ? '0 days (less than 1 day)' : days === 1 ? '1 day' : days + ' days';
+      if ($('o-days').textContent !== daysText) $('o-days').textContent = daysText;
+      if (daysInput.getAttribute('aria-valuetext') !== daysText) daysInput.setAttribute('aria-valuetext', daysText);
       if (messages.length) {
         clearScore();
         messages.unshift('Correct the marked counts to see your score.');
