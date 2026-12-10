@@ -2,6 +2,17 @@
    same FormSubmit inbox as the contact form (hidden form posted into a hidden iframe,
    so the conversation keeps going). The assistant only calls this after a clear yes. */
 (function () {
+  // Assistant paused: ElevenLabs credits are used up. Set VOICE_ON to true when credits return.
+  var VOICE_ON = false;
+  if (!VOICE_ON) {
+    var hideCss = document.createElement('style');
+    hideCss.textContent = 'elevenlabs-convai,.vl-hint{display:none!important}';
+    document.head.appendChild(hideCss);
+    document.addEventListener('DOMContentLoaded', function () {
+      var w = document.querySelector('elevenlabs-convai'); if (w) w.remove();
+    });
+  }
+
   var ALIAS = 'e7f1c9f251ae96aecbb64f4760bb6290';
   function send(p) {
     var name = 'vl-frame-' + Date.now();
