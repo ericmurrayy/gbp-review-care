@@ -27,7 +27,7 @@
     e.detail.config.clientTools = Object.assign(e.detail.config.clientTools || {}, {
       save_callback_request: function (p) {
         if (!p || p.callback_consent !== 'yes' || !p.phone) return 'Not saved: a phone number and a clear yes to the callback are required.';
-        try { send(p); return 'Sent to Eric\'s inbox. A copy is also kept in this conversation record.'; } catch (err) { return 'Not saved: ' + err; }
+        try { send(p); return "I tried to send your callback request, but I can't confirm it was received."; } catch (err) { return 'Not saved: ' + err; }
       }
     });
   });
