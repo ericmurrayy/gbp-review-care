@@ -56,7 +56,7 @@
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_captcha" value="false">
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-<div class="field"><label for="contact-plan">I&rsquo;m interested in <span class="opt">(optional)</span></label><select id="contact-plan" name="plan" aria-describedby="contact-plan-rates"><option value="" selected>Choose a plan</option><option value="monthly">Monthly</option><option value="question">Just a question</option></select><p id="contact-plan-rates" class="fine">OneMode Review Care &mdash; monthly ($499/mo, OneMode Premium); OneMode Review Care &mdash.</p></div>
+<div class="field"><label for="contact-plan">I&rsquo;m interested in <span class="opt">(optional)</span></label><select id="contact-plan" name="plan" aria-describedby="contact-plan-rates"><option value="" selected>Choose a plan</option><option value="monthly">Monthly</option><option value="question">Just a question</option></select><p id="contact-plan-rates" class="fine">OneMode Review Care &mdash; monthly ($499/mo, OneMode Premium).</p></div>
 <div class="row2">
 <div class="field"><label for="contact-name">Your name <span class="fine">(required)</span></label><p id="contact-name-error" class="fine required-text-error" hidden></p><input id="contact-name" name="name" autocomplete="name" maxlength="100" aria-describedby="contact-name-error" required></div>
 <div class="field"><label for="contact-email">Business email <span class="fine">(required)</span></label><input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
@@ -77,7 +77,7 @@
 </fieldset></form>
 </div>
 </div></section>
-<script>(function(){var p=new URLSearchParams(location.search).getAll("plan");if(p.length!==1||(p[0]!=="monthly"&&p[0]!=="annual"))return;var s=document.getElementById("contact-plan");s.value=p[0];})();</script>
+<script>(function(){var p=new URLSearchParams(location.search).getAll("plan");if(p.length!==1||p[0]!=="monthly")return;var s=document.getElementById("contact-plan");s.value=p[0];})();</script>
 <script>
 (function () {
   var form = document.getElementById('intake');
