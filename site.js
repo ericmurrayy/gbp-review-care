@@ -185,7 +185,7 @@
   if (chk) {
     var totalInput = $('k-total'), repliedInput = $('k-replied'), daysInput = $('k-days'), negInput = $('k-neg');
     var dependentRows = [repliedInput, daysInput, negInput].map(function (r) { return r.closest('.range'); });
-    var countInputs = [totalInput, repliedInput, negInput], daysRow = daysInput.closest('.range');
+    var countInputs = [totalInput, repliedInput, negInput];
     var meterBar = $('r-bar'), meter = meterBar.parentElement, ge = $('r-grade'), tipList = $('r-tips');
     // Cached HTML still has sliders. Set the reply ceiling once, never from the entered total.
     if (repliedInput.type === 'range' && totalInput.type === 'range') {
@@ -238,16 +238,17 @@
     function grade() {
       var errors = {}, total = readCount(totalInput, errors), noReviews = total === 0;
       var replied = noReviews ? null : readCount(repliedInput, errors);
-      var neg = noReviews ? null : readCount(negInput, errors);
       var unanswered = total > 0 && replied !== null ? total - replied : null;
       var allAnswered = unanswered === 0;
+      // Keep the entered count for later, but no unanswered inputs apply at 100%.
+      var neg = noReviews ? null : allAnswered ? 0 : readCount(negInput, errors);
       if (unanswered !== null && unanswered < 0) {
         errors[repliedInput.id] = 'Reviews with a reply cannot exceed total reviews.';
       } else if (unanswered !== null && neg !== null && neg > unanswered) {
         errors[negInput.id] = 'There ' + (unanswered === 1 ? 'is only 1 unanswered review.' : 'are only ' + unanswered + ' unanswered reviews.');
       }
       var messages = showCountErrors(errors);
-      dependentRows.forEach(function (row) { row.hidden = noReviews || (row === daysRow && allAnswered); });
+      dependentRows.forEach(function (row, i) { row.hidden = noReviews || (i > 0 && allAnswered); });
       if (noReviews) {
         clearScore();
         // A tip also signals readiness to the standalone checker's HTML-only fallback.
