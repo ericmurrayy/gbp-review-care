@@ -143,8 +143,10 @@ try {
     for (let i = 0; i < 50 && !(await isReady()); i++) await pause(50);
     assert(await isReady(), `Document not ready: ${subject}`);
     await evaluate('document.fonts.ready.then(() => true)');
-    const scriptUrl = `${origin}/site.js?v=${cachedHtml ? 'checker-display-1' : 'checker-wait-1'}`;
-    assert(responses.slice(responseStart).includes(scriptUrl), 'real checker script loaded');
+    const loaders = await evaluate(`Array.from(document.scripts, script => script.src)
+      .filter(src => src.startsWith(${JSON.stringify(`${origin}/site.js?v=`)}))`);
+    assert.equal(loaders.length, 1, 'document has one versioned shared script');
+    assert(responses.slice(responseStart).includes(loaders[0]), 'real checker script loaded');
     assert.deepEqual(errors.slice(errorStart).map(error => error.exception?.description || error.text), [], `${subject}: checker initialization`);
     const countLabels = () => evaluate(`['total','replied','neg'].map(id => document.getElementById('o-' + id).textContent)`);
     const initial = await read();
