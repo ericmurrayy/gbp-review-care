@@ -143,7 +143,7 @@ try {
     for (let i = 0; i < 50 && !(await isReady()); i++) await pause(50);
     assert(await isReady(), `Document not ready: ${subject}`);
     await evaluate('document.fonts.ready.then(() => true)');
-    const scriptUrl = `${origin}/site.js?v=${cachedHtml ? 'checker-display-1' : 'checker-all-answered-1'}`;
+    const scriptUrl = `${origin}/site.js?v=${cachedHtml ? 'checker-display-1' : 'checker-score-ceiling-1'}`;
     assert(responses.slice(responseStart).includes(scriptUrl), 'real checker script loaded');
     assert.deepEqual(errors.slice(errorStart).map(error => error.exception?.description || error.text), [], `${subject}: checker initialization`);
     const countLabels = () => evaluate(`['total','replied','neg'].map(id => document.getElementById('o-' + id).textContent)`);
@@ -306,8 +306,23 @@ try {
     const lowRatedConflict = await read();
     assert.equal(lowRatedConflict.score, 'N/A');
     assert.match(lowRatedConflict.tips, /only 25 unanswered reviews/);
+    // A recent unanswered review can round the raw score up to 100, but is not a perfect result.
+    await edit('k-neg', '0');
+    await edit('k-days', '0');
+    await edit('k-total', '1,000');
+    await edit('k-replied', '999');
+    const almostPerfect = await read();
+    if (width === 320) await snap(file, 'one-unanswered');
+    await edit('k-replied', '1,000');
+    const perfect = await read();
+    try {
+      assert.deepEqual([almostPerfect.rate, almostPerfect.score, almostPerfect.grade, almostPerfect.hidden],
+        ['>99%', '99/100', 'A', [false, false, false]], 'one unanswered review must not show a perfect score');
+      assert.deepEqual([perfect.rate, perfect.score, perfect.grade, perfect.hidden],
+        ['100%', '100/100', 'A', [false, true, true]], 'replying to the last review earns the perfect score');
+    } catch (error) { failures.push(`${subject}: ${error.message}`); continue; }
     assert.deepEqual(await evaluate('[localStorage.length,sessionStorage.length]'), [0,0]);
-    console.log(`${subject}: padded plain and grouped counts → 48% / 35/100; invalid counts, bounds, recovery and layout PASS`);
+    console.log(`${subject}: 999/1,000 → ${almostPerfect.score}; 1,000/1,000 → ${perfect.score}; count validation, recovery and layout PASS`);
   }
   assert(responses.every(url => url.startsWith(`${origin}/`)), 'external browser response');
   assert(requests.every(method => method === 'GET'), 'non-GET browser request');
