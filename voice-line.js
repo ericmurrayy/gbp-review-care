@@ -43,7 +43,7 @@
 
     var widget = document.createElement('elevenlabs-convai');
     widget.setAttribute('agent-id', 'agent_0001m9dec6c2fbb9p34qcwrhm9e6');
-    widget.setAttribute('dynamic-variables', '{"site": "GBP Review Care site"}');
+    widget.setAttribute('dynamic-variables', '{"site": "OneMode Review Care site"}');
     document.body.appendChild(widget);
 
     var embed = document.createElement('script');
