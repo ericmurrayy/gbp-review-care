@@ -12,17 +12,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0
       - name: Ping IndexNow (Bing, Yandex and others) with the pages this push changed
         env:
           BASE: ${{ vars.SITE_BASE || format('https://{0}.github.io/{1}/', github.repository_owner, github.event.repository.name) }}
         run: |
           KEY=$(ls | grep -E '^[0-9a-f]{32}\.txt$' | head -1 | sed 's/\.txt$//')
           [ -n "$KEY" ] || { echo "no IndexNow key file"; exit 0; }
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || ! git rev-parse HEAD~1 >/dev/null 2>&1; then
+          BEFORE="${{ github.event.before }}"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ -z "$BEFORE" ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
             FILES=$(git ls-files '*.html')
           else
-            FILES=$(git diff --name-only --diff-filter=AM HEAD~1 HEAD -- '*.html')
+            FILES=$(git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- '*.html')
           fi
           URLS=$(for f in $FILES; do case "$f" in 404.html|google*.html|thanks.html|tests/*) continue;; esac
                  p="$f"; case "$p" in index.html) p="";; */index.html) p="${p%index.html}";; esac
