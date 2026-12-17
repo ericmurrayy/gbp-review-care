@@ -66,3 +66,5 @@ Key facts:
 
 ## Related
 - [OneMode Website Assistant](https://ericmurrayy.github.io/ai-website-receptionist/): Proposed website chat setup with owner-approved answers and callback planning, included in OneMode Pro ($299/month)
+
+- [Can You Pay for Google Reviews? (Google Guidelines)](https://ericmurrayy.github.io/gbp-review-care/guide-can-you-pay-for-google-reviews.html)
