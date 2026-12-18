@@ -1,0 +1,36 @@
+name: Tell search engines about new pages
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', 'sitemap.xml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  indexnow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Ping IndexNow (Bing, Yandex and others) with the pages this push changed
+        env:
+          BASE: ${{ vars.SITE_BASE || format('https://{0}.github.io/{1}/', github.repository_owner, github.event.repository.name) }}
+        run: |
+          KEY=$(ls | grep -E '^[0-9a-f]{32}\.txt$' | head -1 | sed 's/\.txt$//')
+          [ -n "$KEY" ] || { echo "no IndexNow key file"; exit 0; }
+          BEFORE="${{ github.event.before }}"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ -z "$BEFORE" ] || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            FILES=$(git ls-files '*.html')
+          else
+            FILES=$(git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- '*.html')
+          fi
+          URLS=$(for f in $FILES; do case "$f" in 404.html|google*.html|thanks.html|tests/*) continue;; esac
+                 p="$f"; case "$p" in index.html) p="";; */index.html) p="${p%index.html}";; esac
+                 printf '"%s%s",' "$BASE" "$p"; done | sed 's/,$//')
+          [ -n "$URLS" ] || { echo "no page changes"; exit 0; }
+          HOST=$(echo "$BASE" | sed -E 's#https?://([^/]+)/.*#\1#')
+          BODY="{\"host\":\"$HOST\",\"key\":\"$KEY\",\"keyLocation\":\"${BASE}${KEY}.txt\",\"urlList\":[${URLS}]}"
+          echo "$BODY"
+          sleep 60   # give GitHub Pages time to publish the new files
+          curl -s -o /dev/null -w "IndexNow HTTP %{http_code}\n" -X POST https://api.indexnow.org/indexnow -H 'Content-Type: application/json; charset=utf-8' -d "$BODY"
